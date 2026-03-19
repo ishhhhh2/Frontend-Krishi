@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroPredict AI | smart farming insights</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* ========== BACKGROUND IMAGE ========== */
+        body {
+            background-image: url('https://img.freepik.com/free-photo/robot-farming-with-drones-field-sunset_23-2152000842.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #1e2f2b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Light overlay - text readable */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 251, 251, 0.70);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* header & navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 15px 30px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: #2b6e4f;
+            filter: drop-shadow(0 4px 4px rgba(0,40,20,0.1));
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #1b4d3e;
+        }
+
+        .logo-text span {
+            font-weight: 300;
+            color: #3f7b63;
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d3b30;
+            font-size: 17px;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #348b5f;
+            color: #104028;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid #2a7254;
+            color: #2a7254;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.25s;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,30,10,0.05);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            background: #e6f4ec;
+            border-color: #1d5a3f;
+            color: #1d5a3f;
+        }
+
+        .btn-solid {
+            background: #1f694a;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 12px 18px -8px rgba(20, 80, 50, 0.4);
+            transition: 0.2s;
+            cursor: pointer;
+            border: 1px solid #16633e;
+        }
+
+        .btn-solid:hover {
+            background: #0f543c;
+            transform: scale(1.02);
+            box-shadow: 0 18px 22px -10px #1f5e40;
+        }
+
+        /* Page visibility */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== HOME PAGE STYLES ========== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 40px 0 30px;
+            align-items: center;
+        }
+
+        .hero-left {
+            flex: 1 1 350px;
+        }
+
+        .hero-left h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #1c412f;
+            letter-spacing: -1px;
+        }
+
+        .hero-left h1 i {
+            color: #328f60;
+            font-style: normal;
+            background: linear-gradient(145deg, #237852, #3ca973);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 19px;
+            color: #2b4f3c;
+            margin: 20px 0 28px;
+            max-width: 550px;
+            font-weight: 400;
+            border-left: 5px solid #5fb68b;
+            padding-left: 22px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 22px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-mini {
+            display: flex;
+            gap: 32px;
+            margin-top: 45px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 10px 18px;
+            border-radius: 60px;
+            border: 1px solid rgba(70, 130, 90, 0.3);
+            box-shadow: 0 8px 16px -12px #1a3a2a;
+        }
+
+        .stat-item strong {
+            font-size: 26px;
+            color: #1c6a44;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-item span {
+            font-size: 14px;
+            font-weight: 500;
+            color: #295f41;
+        }
+
+        .hero-right {
+            flex: 1 1 300px;
+            min-height: 320px;
+            border-radius: 40px;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            box-shadow: 0 25px 30px -15px rgba(40, 70, 30, 0.5);
+            position: relative;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-right::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(130deg, rgba(60, 110, 70, 0.2) 0%, rgba(255, 255, 255, 0.1) 70%);
+            border-radius: 36px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+        .section-title h2 {
+            font-size: 40px;
+            color: #1f4b35;
+            font-weight: 650;
+        }
+        .section-title p {
+            font-size: 18px;
+            color: #3b6b52;
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 40px 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 28px 22px;
+            border-radius: 36px;
+            box-shadow: 0 15px 25px -15px #254f38;
+            border: 1px solid #d1e6d8;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #6faa89;
+            box-shadow: 0 25px 30px -18px #1e6742;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .feature-icon {
+            background: #dcf2e6;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #236645;
+            margin-bottom: 22px;
+        }
+
+        .prediction-demo {
+            background: rgba(237, 247, 241, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 40px 40px;
+            margin: 50px 0;
+            border: 1px solid #b5dbc2;
+        }
+
+        .demo-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .demo-left h3 {
+            font-size: 34px;
+            color: #1f543b;
+            font-weight: 650;
+        }
+
+        .demo-selectors {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 16px 22px;
+            border-radius: 60px;
+            box-shadow: inset 0 2px 8px #c5e0cf;
+        }
+
+        .demo-selectors select {
+            background: #f5fff9;
+            border: 1px solid #89ba9b;
+            padding: 12px 24px 12px 18px;
+            border-radius: 40px;
+            font-size: 16px;
+            color: #1a4d32;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .predict-btn {
+            background: #1d754b;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 8px 12px #1b643e;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+        .step-item {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 30px 20px;
+            flex: 1 1 210px;
+            text-align: center;
+            box-shadow: 0 20px 25px -20px #235f3e;
+            border: 1px solid #bddaca;
+        }
+        .step-nr {
+            background: #1c6742;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 auto 18px;
+        }
+
+        .testimonials {
+            background: rgba(228, 242, 233, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 50px 30px;
+            margin: 50px 0;
+            border: 1px solid #abcfb9;
+        }
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 30px 25px;
+            max-width: 300px;
+            box-shadow: 0 15px 20px -15px #1a5939;
+        }
+
+        .ready-cta {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            padding: 55px 30px;
+            margin: 50px 0 60px;
+            border: 2px dashed #5f9c7a;
+        }
+        .ready-cta h2 {
+            font-size: 44px;
+            color: #15462f;
+        }
+        .cta-button {
+            background: #1f6a48;
+            border: none;
+            padding: 16px 50px;
+            border-radius: 60px;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            box-shadow: 0 20px 25px -15px #0b422a;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+
+        /* ========== SOIL CLASSIFICATION PAGE STYLES ========== */
+        .soil-header {
+            text-align: center;
+            margin: 30px 0 40px;
+        }
+
+        .soil-header h1 {
+            font-size: 48px;
+            color: #1c412f;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .soil-header p {
+            font-size: 20px;
+            color: #2b5a3e;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 15px 25px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* Horizontal scroll for soil cards */
+        .soil-scroll-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            padding: 20px 0 30px;
+            margin: 0 -10px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .soil-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .soil-scroll-container::-webkit-scrollbar-track {
+            background: #e1f3e8;
+            border-radius: 10px;
+        }
+
+        .soil-scroll-container::-webkit-scrollbar-thumb {
+            background: #1f694a;
+            border-radius: 10px;
+        }
+
+        .soil-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #0f543c;
+        }
+
+        .soil-cards-scroll {
+            display: inline-flex;
+            gap: 25px;
+            padding: 0 10px;
+        }
+
+        .soil-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -15px #1f4a33;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #b8dac6;
+            width: 340px;
+            flex-shrink: 0;
+            display: inline-block;
+            white-space: normal;
+            vertical-align: top;
+        }
+
+        .soil-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 30px -15px #12452c;
+            background: white;
+        }
+
+        .soil-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid #4caf7a;
+        }
+
+        .soil-content {
+            padding: 25px;
+        }
+
+        .soil-content h3 {
+            font-size: 26px;
+            color: #1f543b;
+            margin-bottom: 15px;
+            border-left: 5px solid #48b377;
+            padding-left: 15px;
+        }
+
+        .soil-desc {
+            color: #2b4f3c;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-style: italic;
+            white-space: normal;
+        }
+
+        .soil-char {
+            background: #e1f3e8;
+            border-radius: 30px;
+            padding: 10px 15px;
+            margin: 8px 0;
+            font-size: 14px;
+            color: #1d5e3a;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: normal;
+        }
+
+        .soil-char i {
+            color: #2a8f56;
+            width: 20px;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            margin-top: 10px;
+            color: #1f543b;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .scroll-hint i {
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* ========== AI CAMERA SECTION ========== */
+        .ai-camera-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 50px 40px;
+            margin: 40px 0 60px;
+            border: 2px solid #48b377;
+            text-align: center;
+        }
+
+        .camera-title {
+            font-size: 36px;
+            color: #1f543b;
+            margin-bottom: 15px;
+        }
+
+        .camera-subtitle {
+            font-size: 18px;
+            color: #2b6242;
+            margin-bottom: 30px;
+        }
+
+        .camera-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .camera-preview {
+            flex: 1;
+            min-width: 300px;
+            background: #2b4f3c;
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 20px 25px -15px #12452c;
+        }
+
+        .video-placeholder {
+            background: #1a3a2a;
+            border-radius: 30px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: 3px dashed #6faa89;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #videoElement {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .placeholder-content {
+            text-align: center;
+        }
+
+        .placeholder-content i {
+            font-size: 60px;
+            color: #6faa89;
+            margin-bottom: 15px;
+        }
+
+        .camera-controls {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid #b8dac6;
+        }
+
+        .camera-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .camera-btn {
+            background: #1f694a;
+            border: none;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .camera-btn.secondary {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid #2a7254;
+            color: #2a7254;
+        }
+
+        .camera-btn.secondary:hover {
+            background: #e6f4ec;
+        }
+
+        .camera-btn:hover {
+            background: #0f543c;
+            transform: scale(1.02);
+        }
+
+        .upload-area {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px dashed #5f9c7a;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .upload-label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .upload-label i {
+            font-size: 40px;
+            color: #1f694a;
+            margin-bottom: 10px;
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        .ai-prediction-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e1f3e8;
+            border-radius: 30px;
+            display: none;
+        }
+
+        .result-badge {
+            background: #1f694a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* ========== WEATHER WIDGET STYLES ========== */
+        .weather-widget {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 30px 30px;
+            margin: 30px 0 40px;
+            border: 2px solid #48b377;
+            box-shadow: 0 15px 30px -15px #1f5e40;
+        }
+
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .weather-header h2 {
+            font-size: 32px;
+            color: #1f543b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .weather-location {
+            background: #e1f3e8;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1d5e3a;
+        }
+
+        .weather-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .weather-tab {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #2a7254;
+            color: #2a7254;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 16px;
+        }
+
+        .weather-tab.active {
+            background: #1f694a;
+            color: white;
+            border-color: #1f694a;
+        }
+
+        .weather-tab:hover {
+            background: #e6f4ec;
+        }
+
+        .weather-tab.active:hover {
+            background: #0f543c;
+        }
+
+        .weather-content {
+            display: none;
+        }
+
+        .weather-content.active-content {
+            display: block;
+        }
+
+        /* Today's Weather */
+        .weather-today {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            padding: 25px;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .weather-icon-large {
+            font-size: 80px;
+            color: #f39c12;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .weather-temp-large {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1f543b;
+        }
+
+        .weather-details {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .weather-detail-item {
+            background: white;
+            border-radius: 30px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 10px -5px #b8dac6;
+        }
+
+        .weather-detail-item i {
+            font-size: 24px;
+            color: #1f694a;
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #6c7a74;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f543b;
+        }
+
+        /* Weekly Forecast */
+        .weather-week {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .weather-day-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 40px;
+            padding: 20px 10px;
+            text-align: center;
+            border: 1px solid #b8dac6;
+            transition: transform 0.2s;
+        }
+
+        .weather-day-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 20px -10px #1f5e40;
+        }
+
+        .day-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f543b;
+            margin-bottom: 10px;
+        }
+
+        .weather-icon {
+            font-size: 36px;
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+
+        .day-temp {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f694a;
+        }
+
+        .day-condition {
+            font-size: 14px;
+            color: #2b6242;
+            margin-top: 5px;
+        }
+
+        /* ========== AI PREDICTION PAGE STYLES ========== */
+        .prediction-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid #48b377;
+            box-shadow: 0 25px 30px -15px #1f5e40;
+        }
+
+        .prediction-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .prediction-header h1 {
+            font-size: 48px;
+            color: #1f543b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .prediction-header p {
+            font-size: 20px;
+            color: #2b6242;
+        }
+
+        /* Two Column Layout */
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Left Column - Farm Details Form */
+        .farm-details {
+            background: rgba(225, 243, 232, 0.5);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid #b8dac6;
+        }
+
+        .farm-details h2 {
+            font-size: 28px;
+            color: #1f543b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #48b377;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1d5e3a;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #b8dac6;
+            border-radius: 30px;
+            font-size: 16px;
+            color: #1f543b;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group select:hover, .form-group input:hover {
+            border-color: #48b377;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            border-color: #1f694a;
+            box-shadow: 0 0 0 3px rgba(31, 105, 74, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Right Column - Recent Predictions */
+        .recent-predictions {
+            background: rgba(225, 243, 232, 0.5);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid #b8dac6;
+        }
+
+        .recent-predictions h2 {
+            font-size: 28px;
+            color: #1f543b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #48b377;
+            padding-bottom: 10px;
+        }
+
+        .demo-badge {
+            background: #e1f3e8;
+            color: #1f694a;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .predictions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .prediction-item {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px -5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border: 1px solid #e1f3e8;
+        }
+
+        .prediction-item:hover {
+            transform: translateX(5px);
+            border-color: #48b377;
+        }
+
+        .prediction-icon {
+            width: 50px;
+            height: 50px;
+            background: #e1f3e8;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #1f694a;
+        }
+
+        .prediction-info {
+            flex: 1;
+        }
+
+        .prediction-info h3 {
+            font-size: 18px;
+            color: #1f543b;
+            margin-bottom: 5px;
+        }
+
+        .prediction-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #2b6242;
+        }
+
+        .prediction-meta i {
+            margin-right: 3px;
+            color: #48b377;
+        }
+
+        .risk-badge {
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .risk-low {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .risk-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .risk-high {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .prediction-date {
+            color: #6c7a74;
+            font-size: 12px;
+        }
+
+        /* Prediction Button */
+        .prediction-button-container {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .get-prediction-btn {
+            background: #1f694a;
+            border: none;
+            color: white;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            box-shadow: 0 20px 25px -15px #0b422a;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #16633e;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .get-prediction-btn:hover {
+            background: #0f543c;
+            transform: scale(1.02);
+            box-shadow: 0 25px 30px -15px #1f5e40;
+        }
+
+        /* Result Modal */
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 60px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            border: 3px solid #48b377;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #1f543b;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e1f3e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #48b377;
+            color: white;
+        }
+
+        .result-icon {
+            font-size: 60px;
+            color: #1f694a;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 32px;
+            color: #1f543b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-details {
+            background: #e1f3e8;
+            border-radius: 40px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .result-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #b8dac6;
+        }
+
+        .result-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #1d5e3a;
+        }
+
+        .detail-value {
+            color: #1f543b;
+        }
+
+        .result-confidence {
+            background: #1f694a;
+            color: white;
+            padding: 15px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .demo-note {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 40px;
+            color: #2b6242;
+            font-style: italic;
+            border: 1px dashed #48b377;
+        }
+
+        /* ========== REGISTER PAGE STYLES ========== */
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid #48b377;
+            box-shadow: 0 25px 30px -15px #1f5e40;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h1 {
+            font-size: 48px;
+            color: #1f543b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .register-header p {
+            font-size: 18px;
+            color: #2b6242;
+        }
+
+        .register-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .register-form .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1d5e3a;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .register-form .form-group input,
+        .register-form .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #b8dac6;
+            border-radius: 30px;
+            font-size: 16px;
+            color: #1f543b;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .register-form .form-group input:focus,
+        .register-form .form-group select:focus {
+            border-color: #1f694a;
+            box-shadow: 0 0 0 3px rgba(31, 105, 74, 0.1);
+        }
+
+        .register-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .terms-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .terms-check input {
+            width: auto !important;
+            margin-right: 10px;
+        }
+
+        .terms-check label {
+            font-size: 14px;
+            color: #2b6242;
+        }
+
+        .register-btn {
+            background: #1f694a;
+            border: none;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #16633e;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            background: #0f543c;
+            transform: scale(1.02);
+        }
+
+        .back-home-btn {
+            display: inline-block;
+            margin: 20px 0 40px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            border: 2px solid #2a7254;
+            color: #2a7254;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 16px;
+            text-decoration: none;
+            border: 2px solid #2a7254;
+        }
+
+        .back-home-btn:hover {
+            background: #e6f4ec;
+        }
+
+        /* footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            margin: 40px 0 20px;
+            border: 1px solid #b7dac5;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: #1c573b;
+            margin-left: 25px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .prediction-grid {
+                grid-template-columns: 1fr;
+            }
+            .prediction-button-container {
+                grid-column: span 1;
+            }
+            .register-form .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 15px; justify-content: center; }
+            .hero-left h1 { font-size: 44px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="logo-area">
+                <i class="fas fa-leaf logo-icon"></i>
+                <span class="logo-text">AgroPredict <span>AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+                <a onclick="showPage('soil')" id="nav-soil">Soil Classifier</a>
+                <a onclick="showPage('prediction')" id="nav-prediction">Get AI Prediction</a>
+                <a onclick="showPage('dashboard')" id="nav-dashboard">Dashboard</a>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="showPage('register')"><i class="fas fa-user" style="margin-right: 8px;"></i>Register</button>
+            </div>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active-page">
+            <!-- hero section -->
+            <div class="hero">
+                <div class="hero-left">
+                    <h1>Predict crops yield <i>with AI</i> <br>grow smarter</h1>
+                    <p class="hero-tagline">Predict crop yields, get personalized recommendations, and maximize your profits with cutting-edge artificial intelligence.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-solid">Get Started Free <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+                        <button class="btn-outline">Learn More</button>
+                    </div>
+                    <div class="stats-mini">
+                         
+                        <div class="stat-item"><strong>50+</strong> <span>Crop Types</span></div>
+                        <div class="stat-item"><strong>24/7</strong> <span>AI Support</span></div>
+                    </div>
+                </div>
+                <div class="hero-right"></div>
+            </div>
+
+            <!-- Powerful features -->
+            <div class="section-title">
+                <h2>Powerful Features for Modern Farmers</h2>
+                <p>Everything you need to make informed decisions and increase your farm productivity</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>AI Yield Prediction</h3>
+                    <p>Get accurate crop yield predictions based on your soil, weather, and farming conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Smart Crop Recommendations</h3>
+                    <p>Discover the best crops for your land with AI-powered insights tailored to your region.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Risk Assessment</h3>
+                    <p>Identify potential risks and get early warnings about weather, pests, and market conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+                    <h3>Weather Intelligence</h3>
+                    <p>Real-time weather data and forecasts integrated with your farm planning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                    <h3>Profit Estimation</h3>
+                    <p>Calculate expected profits based on market prices and predicted yields.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>What-If Scenarios</h3>
+                    <p>Simulate different farming decisions and see their impact before committing.</p>
+                </div>
+            </div>
+
+            <!-- demo block -->
+            <div class="prediction-demo">
+                <div class="demo-flex">
+                    <div class="demo-left">
+                        <h3>✨ See AI Predictions in Action</h3>
+                        <p>Select soil and crop type to see instant predictions</p>
+                    </div>
+                    <div class="demo-selectors">
+                        <select>
+                            <option>Soil Type: loamy</option>
+                            <option>Soil Type: sandy</option>
+                            <option>Soil Type: clay</option>
+                        </select>
+                        <select>
+                            <option>Crop Type: wheat</option>
+                            <option>Crop Type: rice</option>
+                            <option>Crop Type: maize</option>
+                        </select>
+                        <button class="predict-btn"><i class="fas fa-bolt"></i> Get Instant Prediction</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Report Section -->
+            <div class="weather-widget">
+                <div class="weather-header">
+                    <h2><i class="fas fa-cloud-sun-rain" style="color: #1f694a;"></i> Live Weather Report</h2>
+                    <div class="weather-location"><i class="fas fa-map-marker-alt"></i> Punjab, India</div>
+                </div>
+                
+                <div class="weather-tabs">
+                    <div class="weather-tab active" onclick="switchWeatherTab('today')" id="tab-today">Today</div>
+                    <div class="weather-tab" onclick="switchWeatherTab('week')" id="tab-week">This Week</div>
+                </div>
+
+                <!-- Today's Weather -->
+                <div class="weather-content active-content" id="weather-today">
+                    <div class="weather-today">
+                        <div class="weather-main">
+                            <div class="weather-icon-large"><i class="fas fa-sun"></i></div>
+                            <div class="weather-temp-large">32°C</div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-detail-item">
+                                <i class="fas fa-tint"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Humidity</span>
+                                    <span class="detail-value">65%</span>
+                                </div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Wind Speed</span>
+                                    <span class="detail-value">12 km/h</span>
+                                </div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <i class="fas fa-cloud-rain"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Rain Chance</span>
+                                    <span class="detail-value">20%</span>
+                                </div>
+                            </div>
+                            <div class="weather-detail-item">
+                                <i class="fas fa-compress"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Pressure</span>
+                                    <span class="detail-value">1012 hPa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; font-style: italic; color: #2b6242; text-align: center;">
+                        <i class="fas fa-info-circle"></i> Demo weather data - Connect to weather API for live updates
+                    </div>
+                </div>
+
+                <!-- Weekly Forecast -->
+                <div class="weather-content" id="weather-week">
+                    <div class="weather-week">
+                        <div class="weather-day-card">
+                            <div class="day-name">Mon</div>
+                            <div class="weather-icon"><i class="fas fa-sun"></i></div>
+                            <div class="day-temp">32°C</div>
+                            <div class="day-condition">Sunny</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Tue</div>
+                            <div class="weather-icon"><i class="fas fa-cloud-sun"></i></div>
+                            <div class="day-temp">30°C</div>
+                            <div class="day-condition">Partly Cloudy</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Wed</div>
+                            <div class="weather-icon"><i class="fas fa-cloud-rain"></i></div>
+                            <div class="day-temp">28°C</div>
+                            <div class="day-condition">Light Rain</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Thu</div>
+                            <div class="weather-icon"><i class="fas fa-cloud"></i></div>
+                            <div class="day-temp">27°C</div>
+                            <div class="day-condition">Cloudy</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Fri</div>
+                            <div class="weather-icon"><i class="fas fa-sun"></i></div>
+                            <div class="day-temp">31°C</div>
+                            <div class="day-condition">Sunny</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Sat</div>
+                            <div class="weather-icon"><i class="fas fa-cloud-sun"></i></div>
+                            <div class="day-temp">29°C</div>
+                            <div class="day-condition">Partly Cloudy</div>
+                        </div>
+                        <div class="weather-day-card">
+                            <div class="day-name">Sun</div>
+                            <div class="weather-icon"><i class="fas fa-cloud-rain"></i></div>
+                            <div class="day-temp">26°C</div>
+                            <div class="day-condition">Rain</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; font-style: italic; color: #2b6242; text-align: center;">
+                        <i class="fas fa-info-circle"></i> 7-day forecast demo - Will be updated with live API data
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="section-title" style="margin-top: 20px;">
+                <h2>How It Works</h2>
+                <p>Get started in three simple steps</p>
+            </div>
+            <div class="steps">
+                <div class="step-item"><div class="step-nr">01</div><h4>Enter Farm Details</h4><p>Provide your location, soil type, crop choice, and land size</p></div>
+                <div class="step-item"><div class="step-nr">02</div><h4>AI Analysis</h4><p>Our AI analyzes weather, soil, and market data to generate insights</p></div>
+                <div class="step-item"><div class="step-nr">03</div><h4>Get Predictions</h4><p>Receive yield predictions, profit estimates, and risk alerts</p></div>
+            </div>
+
+            
+
+            <!-- Ready to Transform -->
+            <div class="ready-cta">
+                <h2>Ready to Transform Your Farming?</h2>
+                <p>Join thousands of farmers making data-driven decisions</p>
+                <button class="cta-button">Start Predicting Now <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- SOIL CLASSIFICATION PAGE WITH AI CAMERA -->
+        <div id="soil-page" class="page">
+            <div class="soil-header">
+                <h1>🌱 Know Your Soil Type Better</h1>
+                <p>Match your soil with these closeup reference images and characteristics</p>
+            </div>
+
+            <!-- Horizontal scroll for soil cards -->
+            <div class="soil-scroll-container">
+                <div class="soil-cards-scroll">
+                    <!-- Alluvial Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrq4iVyaDSYGjdg9fwfxMwKEKe7CbAr82r7ps4kOF_7w&s" alt="Alluvial Soil Closeup">
+                        <div class="soil-content">
+                            <h3>🌾 Alluvial Soil</h3>
+                            <p class="soil-desc">Found in river plains (Indo-Gangetic plains). Most fertile soil of India.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: Light grey to ash, brown</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Texture: Sandy to clayey loam</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for: Wheat, rice, sugarcane</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions: lower Shiwalik range, the Doon Valley, and the southern Terai/Bhabar regions</div>
+                        </div>
+                    </div>
+
+                    <!-- Brown forest Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="https://4.imimg.com/data4/DH/KK/MY-9546715/black-cotton-soil-in-pune-500x500.jpg" alt="brown forest Soil Closeup">
+                        <div class="soil-content">
+                            <h3>⚫ Brown Forest Soil</h3>
+                            <p class="soil-desc">The topsoil is generally loam or sandy loam, while the sub-soil becomes clayey or gravelly.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: brown</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i>  High organic matter and carbon content</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for:horticulture, particularly the cultivation of temperate fruits like apples, pears, and plums</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions:Lower Bhagirathi-Alaknanda zone (900-1800m) and temperate zones, covering parts of the Shiwaliks and Kumaun Himalayas</div>
+                        </div>
+                    </div>
+
+                    <!-- Red Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="data:image/jpeg;base64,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" alt="Red Soil Closeup">
+                        <div class="soil-content">
+                            <h3>🔴 Red Soil</h3>
+                            <p class="soil-desc">Red due to iron oxide. Porous and well-drained. Slightly acidic.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: Red to brown</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Texture: Sandy loam</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for: Groundnuts, pulses, maize</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions: spanning areas such as Dehradun, Champawat, Nainital, Almora, and Tehri</div>
+                        </div>
+                    </div>
+
+                    <!-- Laterite Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="data:image/jpeg;base64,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" alt="Laterite Soil Closeup">
+                        <div class="soil-content">
+                            <h3>🧱 Laterite Soil</h3>
+                            <p class="soil-desc">Forms in high temperature with heavy rainfall. Rich in iron.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: Reddish to yellow-brown</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Texture: Gravelly, porous</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for:Used for forestry and grazing. While laterite soils in other regions support plantation crops (tea, coffee), in the Himalayan context of Uttarakhand, its application is limited by climate and slope.</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions: Found in specific parts of the mountainous terrain, often in areas with heavy seasonal rainfall that causes leaching.</div>
+                        </div>
+                    </div>
+
+                    <!-- Mountain/Forest Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMWFRUXGRoXGBgYGRgZHRogHRoaHxcdGh4YHSggGx8lHx8YITIhJSkrLi4uGiAzODMsNygtLisBCgoKDg0OGxAQGi0lICYtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIALcBEwMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAEBQACAwEGB//EAD4QAAIBAgQEBAQEBAIBAwUAAAECEQADIRIxQQRRYXEiMpGBobHwBkLB0eEUI2LxFXIzgpLiFkNTY6L/xAAaAQADAQEBAQAAAAAAAAAAAAABAgMABAUG/8QAJxEAAgICAgIDAQABBQAAAAAAAAECERIhMQNBUSJhMnETgZH/2gAMAwEAAhEDEQA/APfV/Eef+fGu+93/ANf9tKvUAAk24PI/PITx28j973wfqnMESPIx98j5zPzrw8n19oMKsyRnHzqCsO/Gcz40u7AeRHGPt5xMGf8Ag10mAImD5/GTGJjMf76ILDGt4HMn/mdW92e3jzpV3yRdHxx9h/b/AJzqzsCSOfEH8cdj/pHzrZNYc1AewGc8/wCp41Eqr4/fGlE3E5APAkjtnv2xk//kTX3QZWT3HcA8kAHz+DEabILQ4ai8R4nnVBVEzH+fH50vRzMcL5/Hz3z27HxodR1i4sYRgMHkxET9yee4jWAOX/b8f7zqoqj4wMwP9/tpWrVP3xI+3ie3B/bQ7ekHIBJMZHMCDznsft99MCxxas4xH7DuM4/f76oK8zERjJjI88fOPxpTdbi7pPSDi35x3wTORjsD9tFp1QZn/ALRJHc4HAwOc4ie2iawhqnmOTAj/ANcHjnQq9bvH5EcfnQqVQgyQSZE/ucLPOABgyZHnQ0pySCMDBBAkcDBBj4/HIGmQLGhucmYj9v8A19fVy7CQsn4/1H99ZzVxlScg94IIPHB4Egz9vkiyVvp5gCZPJ7gAff8AUP6SPjTAsbSpdiYPdT+fwdCqXSfqz3/f8D/3pdqhYG5R9IHmD5tj6Tzif9ddYsD0mYzZziCT24gjvAgiTzrZNYU1DyDI4zOI+/b86AYBLfzFMTIYifwSV86sKuSWz4xjEdznP+SiOTJGHdTgDt/bz+T86bdRqTBFnI+stPcgH/8AkjQnJnjgjKMRx2jH+er2R1FZbkmIOSABg9gPJxOh1HETeR9xMwRgzkdu40ykLRx9yRMmqsciLvx0yfn7f3Cu7vwtRSfmbvzkfvB0ZnfEWkT1GbZGO+Y/fHgjQKu7EEVFA/8ANQQe0TxnPf8A9smK8DDVHHJP3Dc/g8f/AHofvHAJYDPz+ME6G5QQUXHe0lZjv0mBPgjuJjVSxHBY4wGVfgffvET37aKZslzuu937yP8AP9vwNC/xAP6gRxhhP4+MarUZxEWRNolSMnjufnn/AG0GpVcDqooxHJDc54gj7d+NOgNjjOcZM4xI5/ftzqhqN38eD8/f5/bWb/8AIID1SkMbpVhz5tP9/jRadekWAWtEExmZ4iZHf/U6amhN6Y773kiD8/7gaqKh55/I/wB9Cek8Bh2EnA+3wf8A7Gghm7FDJwIOfHB+2BrJhYz7h8j9/wD1rukxd/RT/LkH9o1NG2L7fc9oV557nM8E4BODweO2p7XAmCvJPGMCfnMeJHwdVerHLRBgdjEnEZMTH/OK7YDLABVI6v7/AFQPi4HmY4zryTtLL3kR1CRMGSQZI8ZPH7Z1UE3AjmGBI/p7EYyDAEYx5jN6FJAZgXPDdKxcVkSexjJ+IPOqNVyIIURMDnjjI5iDHODog9QdZDMSACTDfPOV+eYJOrqQDIDFj9h5mAP8u8ffXaURBbg9RJ8Ce4JjuND91WEiImZJPP3J6I6T9yfOiYI0NEyQRePpAYEeMRg+JxnXABETJE3fB5MfnznOuOpJGAtvJUg5U5WSO8xxBB1VqsusyVjOcweTzLEGB9jzga1AsI4Fx8dmgHHx3njHxHbQfZMG4yDJP2I7+QRnjk66m3mFk5yfBMwc/YA/j41Z3tEqg7QQMkRiMDA4EYg8jMFeRi1ZgJnkgm7JHwZ8ZgR86DSQky0SCMcR2GOQIH9jrhpgEFr5xbAE57meIkAz8dgdEqpgvdHUeTj7c/8A4gef7sgNgj/XkZUf5Z/zx8jUrVbYljjMgE/uBJ8aOKhJLHtcTAyTAEHg5IwYzBGli0f0yZJ5grInMRP27SMA5KMwbxAUgEk3QSMxGZwJwD8/31VckklhGIngypk45GIPgnXalGSILQYMhokNHBEHkDHYjyMVWO/ZiATy04IzzksMk/jToVlfVTFVRa0OcNAIEYwPxAx51GYC5rWnAFpaFOTEAk9wAe0fJ131amP5RDMvUc585u+RE/Ma7tQ11pPAEnv3b+/Ix20V+lA6glqkYxJm08Y4/BiOP7TCPU8gkqFWO6kRHC8DGMcnuI0pYxTCyVmAWA48f7/IzqzK36CpBAw8mcG2SDOAzEjHbGjSYLocdAwEnzySPxnvxInvpK8oSQ3x0ng88GO0c+dND6lgEKzKMzAu7k8jnI/z0anJwMEDElfp7T5g4/GgnQzALuMyQVPfxg9847GeMc86taDE5Mcd5/OP8ufnXDt/6ZPaO444xjMf+tK0ZVYXzIQ8HPg5E50aT4NbD7lO6mJJ5Xjt/vpavWfsFCtIJmTkkEAHBYjsfGipuPclWmm5Mdu39JIj/LRXoLABAmIbEkQBPaDmTg/M63HILT4EhbMwFM55k47x2/B1xyMkywg8dxxHx9tF3I4x3xzznkTMyJ0ilEk3MJmREfSQZ+DwZ588cadUB4DLREEBSsGCFkiIGB+/I8RGJ1xqgtBlQpPfESB2gDt57auGZTBJJYxPczxE9RP+3fVd1V9xskA+D2BA7L38mD8aKAcDQDcuByB1En7faSTmMYzpTd7OibpQSDgrie+PP54xp2Mwl0kzEnJPEd+/BGl35abcEZ7iYzLd8QPE6ZN9ASSfIpU9JUjod1mcKcHPjnj57aj0dyZZK15kzccn9x++dO1KyEmGi2D9oGOnvxBJ0MVQxJBDC3EnJEyQZAgiMc4n8Opy6k3pw6fQy3q7qT0j9x/vqa12rpObT9nA/t21zTb/AO0T8v8AuZ6apuRbNhUmLVkSeCIg8d4+rj5Goa6EIwEsTDW5EeVt4EiYPHHONVNyhVUmb8uwAI4OSRBMDB/2wWsxFQ2KJvuieoxElvwZ7x88a8qjuthEpC4LIyuGEED/AJkft+Q0mN1yn6hjOIyDIMjHE/J/NHdVvtVwSJDAmCw4uvNhkyPOP2FYbekTQQsAJjmT0mDP2IGJmTopYBZem4BvUgJ2J/zzEiCMyMfBnRfbup3qIVsgypRI4BnmeY8HzyIt7ogCxTJA5BjErHbjGPtPJaaiHCkN1AspbKyqY4HZZmO5+dFmOpt2AOTBkjgFftI+OfnwSBQIv1GVPSWnJwOIz+wEjPE6vUrBVWpUERhYkE9oiIk9u3MaS2hqE9TAAgmnKzaykxcLpB5kgkc+Y0Um8gboc3tUYVVB4a3uc2zzMZ4+TOguQGlpkmQDEKD9zAIgTiONGqPChiuT4JA4PExK5xE6XebjmWKlxEwQIXBEgmTx99aJrObquEMtceRIBJBEcKAZzOZ8D7GUwFwDcAVOTIMGSIBBEyRE86DsKBPU10pIgggZPjAmc5zz+LOSAqs3SCLyT1CARAjEyZAPc50a6ATYGuFKQfrzYCSBn5IkGfiIGq06VtUqaloaASTMM2DnIycdu3eIJR3Ts6SFIdsRbJM5jj6eSPJGI4EtdpRQwFkCJKwZPUzDDQSRlSYPGnQrHaSAYDoYx+oAkdz4H7Ge2NBQm6mHWFjmQcg4BHMDz+450ku6N6wjFFZYYNwojqhu0Z7caY3lUAnDxwJC5ExcoGRJkiM4HjR2uzbsF/UkV2RGtCgyxuGAYwT3BiY8T40erQpGpCNbbgDHI4WODyOwi4RzpOjuh9QmqSYEQI55U5mDJ78eNCqeqU6TM7sw6yACDJEYZR4wIAxPMaLT4QFV3ZcJDssGCbuk5ESDj75I+e+dAeuGc0+CylzBMjv5PBxHwfOg7zdkVwroSHESe+B1AGDAPb7+Moep02pkVIByZYXHpxbIJgQZET2GqQhYkp0jeaoSIqFRAEdQjHBBIGQBk47QO+q1avSwBlwQQBEg8gYP/cBJ++kPUarnbbciCLGVoBvOVtLf1CYgYIuPPGq7Q1GUtTaagGAVxPEOQIOJi7g/A0NmLNv6G37km64GInI8ZE8nM8dxz20BqIJ6VJuKkg+OLQOCJnjvxxGsf0z1JHi+blBIAwMGYA+B2+x5zprb7qPbMoSxCqoPIJ5KkTJzif1fE6D03EZaiasvvNsGUSvJi64iLiQbpgkQD28DSW53roQGEquA2DC8ZgeSIaJ4xnTu53DByKdoYgSGenz3gySsnP4J0ert1dSBgKWBEHOZBiB3jiBn8aKdVYGr45FtvuyyO5gQ0BboIP9Q7lSO88nnMAe33ANqsDjAbOTybpAnmQBOlNxRKSyEKY6gTPeekkZjHGIzHgO03SkFGImQcgT8iCYINxMHxPE6fYqtC72nTNaps0a4wCzQuIgQcGO4B/EHOq1aDkrcxMERiTDH9RY+IHHj7aRGwVgDFrgSZ8Y6vHjiOQe+iNu6qSzFfbbBI4ngZJnz/8Aeht7Ma+6GfbzFyGTOScx4kEHviQeT91qbySSgMc5OIkcEA5KsI/z0ejUDIysAGDQpdYgf0mckk5n51N1RYMMpBEAGQ2RHPMGBmDzrcYDzkVWoQpkCCWwZ4M/SQQD58/jV0cW4LDEGJMxPcA/seNGq0YtzbxbdAluwJGDnzpdqHciGi7qEkjtH6s550yaYtNA23qAkF0kEg/9Pz86mrU90VFtlTE8LTI/BKzqabIt+Z6bclo6kLQtrEHlvvB8ETII0Kp6iinPdwJLKpMyCZaM4OBjC/YM09qsuShBnqfpBzdAYrBnPcH4Og7fbBi0BQQevg95Ia1uSZX4g54GvPVdTpdhduQhU1AKqUwwKnuZhSWU8gT2njMjQV24NM+2oUEnpNRly3BVSpHA8dxzxqtVRFq3WxgN1zJPYMTAlTPYcRmNLeKxIUSGnlTAAHzIIHAAzrN0ahWhdwqqGnvHTxBkAZbM4GZ0/UCIJ5IXk+MAZ7EyMaz/AFL1NaKwSGaCYHJj9pHyPwNZ4DVJZmU3rKICSnUJ6ngSYk2kiM4IyMoOWehtyXqI79KtWpKGFVp9wVGCgzgBbvq7HkZ+2tStRsDIokkgxJIQAmIzILHECZjOnyFsHSIx9JbkDJ8klicYxj40puQWAMSCCDbB6gSCFNuVMkSSPt21TfdIVR6nUYMLSq9s3dOQJkYIM4+SAP8Axq9OFXBWx4BVjcA5kkiMkggie7AzgalJrZBMe4tzXD6QVNw5zBx0zIn8XQraCLjdcrMpuuyDzERMmf8Atb50DHa+6UlWRrZtUwASJz1GLgSJ8EQeNLVaYqNIZujJQzBXzAxM2jyD8jXPeDuRDIGIRqgUQH5AaVnOBMfq+QDA91QXIwEm5VSIBliyyvbvGefOmSoFlVuIJ6S6ugnMiB05JJkkEHwOI1yruilIAEAyWLMxMLkEXNMaIMCYI9xuqbXAQgimpDNcQrGZMyMkkTmCCRNSeUXENMzVRbWVRBQ5JzhcxwCcx3GmSQGye+wyygACSAynJm1QeCjAFSZDdRHEaT9QDvgrBqZQrjJ/S3MzMdjwTIOXaeKlxugiOk4OVMEcwI7DsQcc5/qm7aQUYZAmIXwcc2wTx5/GqaauWCepiLtj1K61GFxi1WUU1EyYgmRObTgSceNN1N1hgQlwUusrOYiQMEAE/Uc8gnM6X9Ed6aFjcy9JUG1zPaDOTwJnMGO+n95XUKIFRWJHUsEE4kgFsc8QeMA6SS8VDp4M81A+WVZgN0kNHJBgTMZjBgyPJ0F7SvSqBeXSIkcZ7eIAtwTjyPbbfrqkkFFUjsQLOfBWoJBiBMt30XbbO9GlZNuVCnBaI6wIA7AHIjiIJbCBll91KIFUJAAADRJgHsFMkBcZPjnUo+nqikCmATF4a4gMQQYmSJ6oxPI0ktNYZwFTNrWtAMiMgjBBkxBAIkRg6JsiGYbdq4L3F1FWVKkgnDAEZwQR+NZqkC85LU6ymQypTcTBtBJyO9szluf99U2yKSrl0NpKMRZLRyuFjCkwT40Z617OxF5plSWcWwcdIkTIzLL4EzOE61JMhaaAC6bQAQ3z0nzAg9zzplkDwXaoGAqTdJMMM2xz9MtBx2jP31da5dwXkCx4VgQZUErkmOwPyPHGkt/sgFplQQWEsAxUluCAQsdwfkT4nVht2FNRTJzaYfqCnqAPeCIacfJ+GpC2zRTcloZGhXgyYIp3cSoYwCB9IOZBPyCruL2LPaXtANoE574PfjuRHzqtOpC3IbXUBBJNrAi2Y4kkcREz4OpvCwAZlqra5I7EQAbWB8G7mZmMd1SGslLeQRDCSPphfBuANw6hHMEzPnQFZjlyy2vFrWzAmMyO/yeZmebUdwSAsFjaGJgAgAHGDBWZzHnE6JtKjICrBWMxJGGQ8yQxuEywkAwPkDRBYKtuyGX6WDQF6hECJEnMmCM95PBMmO6TN5FsR7gOUItJgcSMCP750CuWvqAMCrK1jG3qK9MZzx2Jn48tJVY2qrFWsFxE+Jm5WwxLeRBA6Sca1Bt5EqKhgzCmWKBWUEqQTIk4aVIB8cyNdFZhbTttf8ATMgZErawBUzzkxBHaYOtWotRuo8K0B2+4zzbkn5PmNC98gMrgNBLITUx/THJAHeczHzoi5XA5Sp2iGDE5mRBkmf6f79+dTSlapTRioqOADgC8f2D41NbbYbfz/prL6YEAIDH3JJEXjMG8hs/STB5gcaZZKYDsHdSWAKojLdyZi2cmTI8Aa0adAFCakpiD48mBEwTPOODrtTdCWhQxkBhIwYgT8do+Djzw72zp2lalAkliYz+mRgAcSY8/wBzzpAVnqVLFekpYdHuYEnuHUmMgYjVt0pYCabKOSVYAYPcEgRzmP8AOND2jrFW0FbAYJm3/wAvAPEgkHP7GKxYGAbY1UJZnS5yoBIBUDuh6oIBgXdwfkAFq0DRBUIp9ypeLFgDlFBg5tyMnydZrVih9ykoUKwR5eVUkGfcUSsDCzOCfnWrUIYOQSzUrWsDdmByHJMksVwJ5PE5o7EVHRugqXqA9lqEmRBggkYJg/nnnOl95VqEQiuSxhlbCq2RC29REkcTkZ1Xe1agqBRa1IqrksGGcM08DiV5BMrkc6ZVWaklWrSkOfgBhJIdnwMKR4B4J4gJJUwt9Am6pqFX2b+oOwJHShPSVIKwymGgkE5jtgW4LEqfcZCTa4C3SSQCQVMjFpkHgZ0vUK+37YIhWMgQop3tIkBSAOoDuJEajbRbWRas2gMwLUwDIY94DZlQf/WsvMzDvTqJarvELBgTceQzSMcE4MwT5GpSLAWtDzhGuUER0swaCSoGBnJmRknQ/TFe1alN1qGGQI2AAh5A8AEYIPMyRyTb7QoDbJa2y0HqbIYEAGBkEQMfudFtIyyA9p0sQ08iQslCjtKwjEgsAbmN3PHnR6u4AKsAOqZUfU0difgnsD3jnS9AlQkuCDe2AAJ4kxHeTMD6l78iZfce0PcQ2SGiCVaWA8Whv2xkHTVfIFhh9zUkdJIBPT0mZIt4EGTA7x+DpCltqTVFg1H9smAxAXpPfrYqJOZjn6dDrPUrV5T61N30NaxA+nPBOe2YJ1p7v051f3Fa2AIQKoUk8ggrGfH7cYqmoLJKSc3gY3e24YgLDTBUmIIBuOcgRDDt5IxjV7XqEIyks1qy5ABuuF0LI4iTz8Y0D1F6tUxUNVA56DLEg8Ni7uQMftzmlOst9OgXYAsAzMAQZIIIZpjkHEHPOdZRrIHJvk0/Ud5SFpchikoTDL+ZiXH/AHcZ+TFB7VJDlVLvEBsOAQZLL2Bjk4yMgTpbd06HvrSDy6vYCF6SWJJkRwMCPmBEYAU/REozKAFI/VhSpiIxz4++VSVIZyNAJSBa6q8EfSrEEwQpE5FuSMRx21ypuKLAB6i1IZVAbtMyZAJPcQw5zjvmvbTBS65V+m7gmTcA4EZyQfMDvoO1o0xdfkGDSYE2yMsMHBgQCe48cMo9WxXLJ6Dc7NUgo1qNF12VaATkg3JFpXg8ExyNVqKhFNAysVI7qCVH03EjPTA57YiBOJRrVGLkOxDSHC5AvMlscC5pxyZGdL+pbatjkmmCFYGSyYgz8edZRzTYd7q0jerBQwHvEMIIIBhojB6rRkQSYz40tvKjYACKWtDLiMDlWgAGTnI79hOk625epRBM3yQYWDavJzLDqPPnOkv/AJCiszNzEGLSAwxMREZUd+Z00YMWU0jcU7eTTuSXILEMerqEBZGME4k/V40HcVgtoqVJDDAk9BJthTMWnBkHhj8jSr1EZC3tgGo2abKOkSPpOMGVjIwhOONWKmoHsj+Wq4g9XAIngNMdJGYbPEhKjbrG/U6iqDZULXEAMrEjgTBAn+nueTM4GpQqUqjVESq5yGKfUD/4s4bvH7fq0hQQsiP7bSs3DBUkmBMD9RgduDo3pW3DK1WnSZmpmGCMJE98QSpAYR5GjXhA5ZQTab+ioAeQwMMpQEEgASYgEkgGTkFT5ED23rKGqiKChMS4a0TzbEfTMCfM4GhpRSoEeIYZlQRcMRjkGD85U8zp+ptKdRiBSKsTaSQblaTJ6p6cDPyQY0Htoycm/IJXiC3uG+Y5ADXZGex75znvadWo3WqalVJHKgRxJWe2PIj/AHz9rtqiODVl6Zi8YPB5RhPBIxz99LbxS6l2Rp6ZHc4OWYkePnI50FzQ7eLNSnuqEC/d1abRlBBA8ZGOIP513SylEATPTjIH/vU1q9fp/Ab7189x31b1qteBTFNlKXzDNH3gYMgjjgj76a9N3ALVnXckIwDOqqpIJEhcgNKsSZxP76B6RuqFIPTU2n+ppW8gyFUtHVIOODBHcw9sqFOrVDqzKjCAb7kciZWOJEgCDEUyBMHUJuMVVUu48bk+bB7mmKlNTV3DLLo6PhS69MiVNmACZwQQuBOdbe7triz5nIQDAC4JY9Qv+DHA7mBgt6uKLLSvQU6bA3ZmBmOkSTIt4/T8yNP+F9/Tq1HgHACShYgqxJhie/UcnP8ApOcWo7nwNFq66i26fouXJtFwHSYEfq6clAV7/OMhXYVHpuKbiqq32oGIL2t+m4YXmcnIXIgY2fV9glOoqUmJuBuNyzSKyRIIuYOxyLu321l7wBQDVWlJlWmizJes9TADAALft3iNNCakscMDXUb3crSXoYB4curKRchJimwj9QuxyC331xj7iuovv9sQsggBsEgn+h+wxbGBiM/00VAaar00iC6xIUlgABaQVUNaxEx9XbGnthSNxo0shUZlQ1Jm7m67qAYgMvMTkHg5raFWwezoytRRDLIi5bG5DA3ALgZ6WEzBnjWftEUVwrEIpZBcktd1A29RtBEAwQOTHy5s9yFgioGFZBC2k5ZjJAEi4wJUwYEzzphVU+262KzANBMAsPpUjJVskSJMHwIDbmmzUmV9XpUlqH+l5VGMArABORBgxzn6gBzhDdbpBSqJRJpi4NNpJ4iGt6Zm6Xkgyv2DQ94Pc1IPTMiy4s6nAKSDk2kHBgyMTB0wzhafsowuBJFQLyGk5gxC9OZjA40YOqTyJJJgtyiJt1cvYCVuWpMgMCxICkGCwOPk9ojM3+8WiCtiuz4Qk4twwakf1YwDc3POTDu19HG6pkraaoC5b6ZuLHmbAW/cc8HSdHbGsbXBRQ7IoH0hrr2siYyQAODiIIGqRSTz7iyk3x7DnpW3DIWqKbnIMAhgQAMggRbLDgYI50ytVBWSWaASZLAgZHSwB4P/AHDkHyJBTor7QFNepmERAZfbENbmTBVSQT3WW6tcapU9xkILKiXNbGcSWmRETMfAA0lNtlFJJFt0KlKrCM8A2jBte76fqBECSOk8q3Akien7IViwX25KFyjqVJm5QVwTPIggefjWd6gyVo/mKFIUwoEgAQxPVkmQSABjtAOtB+r+U1QgNlSrQcKoAIBjMTFsEsIiMu40vMnutujN3/p6BiXf2qwAOGHSY4kfqBxGPk5ga+12RNOmtaWIN9J5IjCgSVPUGZh0hpESZEayR6eKpaoSpqVCWBNyGcyIyJGD5MR8676R6k1JmpVLhTKj+pgGUALE8SGE4jRabWHx8wJaXPUY3Hp6NU/lG0vJMEhcdRBx04IYAeR5bXDZXCUqr01ZmADKxCmA0XkAAQTE4kzxGeJTf3aZqMxouVVnUAqPtyQTbEEdmA7aV9S9OpmsSlImCelCAxXLB0BYrx1AeBOskguQet6em2W1lUMQ3UwaIDXCQGiJtMdoBjwtsKq2HrVGC2KSmHPyCAAsQuMjBEiYPVpG5mRmR5Cq0SSGEMSpLZIIJIAMTkAZr6luy8IKCVGCIrsnUpdR1MY4b6Rkcgn50VfUFpcCq1g5ZVKiBf8AX1A/URS6TI+CcgEcmNOCmtSibw6VQt6lR01CcyAphCJiCBgCTnS3pm0IqAf4dLg7dSsJXAuDAwDAMgqZzA01s64ZVRZDu7T0mKlx6bWCBRkcHkqM40W+xl5iG+osHqVEZoYkNEmMzEWyIiZnEieclrqtIKblamwDMQx8/SwaeqAoMNxmAZGlvUBYQwVgCYIAFhzxngxi34HnTfpjo49n6STcy2qVYwAC6ngr1RP3PM6asC3kpTThabUittyqahuVgZu+nmexzI+2u1qoRGYJa36T1AN3MlCZ4mSe0d9F2W3JV7JYu8MsWlVAEPBlgGJ+8CMzoW92Bp2NNS9WDMQCVAMTDXSSe/mNC1ZqwVouKl6VgrEiVYOVkgTzkYyO/EQZ0P3pa3+YrMRYQVPM3Eq8NA8AZ6oiNA9n+b7VVVuLLkiBnuM4MQCB9uRGnNzSDVLPcKBZsuUkSMCCOrgfUJH7gaL5Mm2gr+rtRqJcAaMOjFFz5Bz0qWlTAJ5zkalKrVr070aBJwfpMZljacdoJGY550vXQFqdyQP1uLLYJBuYEMBgg8ifidAqVPZDqkik0mVnMcMOQR0yIPn8DbjHIbd54HR6rXORSAEnApKwHxJpmdTXf5ZANTbB2gdQgSIEYZZHTA1NDHYOTTr06lKs9ZakU0t6fcLrd+oMrEkMRJFs4IHkaz12jlffdHKFwwUO0ZMsOmIBukEYgHtjRd+gFYvXSm9pN0OLgDJiopi9uDIIx3Izqp2SI5oVmRQCP+k4AluVKe7MW5uNueeMxjhFXzQH+H6dBK7nc04W61aVUXGCcEA9R7C4A/ca0vTfTlpUaz7eA4Jf+ZcpRD0hgYmwSfsPOZBumqusGqWajKmFqB4EQGkQAtynPxkznvpuyqtcpdxuFusNRSLAeGWoCVdTBFuVM/GhqeLMn7dBYrbVLITZbncMSaaoXtlUVwzXYyyMVkERxP8AcajVOhmSqQ9MdQZcjgFSGEhQDlZMcTyNIUvSRt36K1T3qVpQvFj8luIKoIiZ7jyNObjcGqqh7mq1rnPtTAlmYfAggLDZk8HWxfh4+fQe31O0fUA+0cX0mqCEpoBaJEC4SYPCiYAGMY1f0cq7VGemKLJbTf2xm49QboAYKYIK5BA4HIrQ9ORGWsapdmhSribMgAA3HsSe+JiIk2NKu71YZQN0LSyRlVTpWneVBu7sCYknONBtO0jU1TZT1HbuHvLMic9P6gDJtggrkkgRIxrJo+mIxd03IBWHKvMqrGBa1xm2YImRBMngOj1SsKlKk9KoiU2AY2GAFPfkkRIMnvOOAz6vuYqtTQfyxNhCsyloBtgKchp+NUUpRx8oWoyyIb3fEutdmttDC4KTJE5DLiRJxJjp+SXNklDdIzVKj9T2EXAHIaCBxMAnxjvrLoqTSem3tl1ZnjqIItWfp8W8ETyIGtT0wUnpubSivLIbR7ZYpYwQmWznpmOqNNKoxwKvFLPUB6PRQ1/ZSq6tUDixmtLiblUkAjvAJjIbAxO+jmqjsAadSl09UXAL/LMETgCRMyYPnWfR9Hp2BmBFoMYE8iVuGbgcgwpEgdjqwe4FwVLBipuw8Sx67kDAjEk4HzJmc5bsoeEK5Cb80StF6pq+8hBL01IBm0sWzyInvkEd9A3O7Sm71XJKsFBenAlWDMI4OOxg+fjVdr71ajUem/8A0zT6SoGTEjjpUeTM8ffvrFjC1qcob2bqzTC8lSAMZBg9yeRGiuUn86matNow19uaaVEcVJADA2ggnEZHBkcgGIH21obrerQ3NNHT61UhigBhwPBxA8f2153c0aFwKOTTJHPYHsQB+5Gt0m5lcinZSqWOgJY2DIAYyCoEAQI6vk66JpY9Dnhdv1N2rvKbCabI1xBFMzLfqNn6ZiTnyD8aQ2VV61BiKZqVC4gAZVYkkXZwQBzMqecgtbb06lVdaLUUDU6ssyqFLh2z1KchQCCe0jzhD0jcVUasjMQvtuBUANvSIW5gSw6liCZAnXMsLH1Lyy8ie79QFGpZYzoQrNAtbAmASACBJ4HeZOtfbRcxAqm2xhTqFblKAgMhvyO5AxFvAjWF6jTuCuEIAsNru0FoAqCT0mWBMhuI8gaf2tJXqoPd67VFK9hKlThAVYKSfpBJGCRPGqvhE1dsKagKsWrLaImoBEREA/pJIkGAOYBjAW2G0KVkvW5mVZYTIgBiFInBELkD6iI0i1VNuygIGwCOkjjtmDJEBgQRmR2AY2W5FZWdU9qqvtim5fBN0eQR9wD30Wml5Aw35i7in7jl7mpFwzsEMIJkrEWwRA5jHERC4r1KAACObRIPV0T1QQMQZPPI5kae21CrQd1qiQep1US3BIBAOQckFsYJjVdxUCCAKgUwzEXiSQIn8TM8fGNMmvUWsXwJ7fdKj9TCqHQhlyYPGTzIMZ+2h+h1VG5R2SUkh+SMgjv+D5xPbGzu9ibaiCUAYMbpJBIJgRjqAWB37/Hna+2qKS10qT9RYkGJx3HYxnsfGmjUk88i6lxadYRs+t06jVD7ZamGKimCIvEROIjzgcNo3o/qaU9lVSt01maBBH0EDM5Er1EAnmONKenbhqdWmx3AZBCuhuhVYcEQRgc+IHPGogKVEV1YU2Y3QxJAB6iYY8YJ5if3Vq1tYbqW5YF0SSfaqqWwtrRc0/8AacTmB4I7xJvuyhLOoKBYv7nq/pIEeYnnPwNE3W9pqym5yezZMjtHENnJPHjtolTal74AW0w3STcB3EiYxJGe/jTepqvCOUN/SYik3SoFquASpmSGYNyJIEeJ0ykxUZ6UkG1oPcGZuA6hI/UDnvyNLV9yj07nSSokMuDjFpQsRxcQedOUt6hE2SEDhqigMOSELJJyezcieQNIx0+7Fz6hQXphBAHZx/bt/wA51zQt8ZcmabXQ0l1BMgHuZ765plGIrcr6fU9J6gntPZURxMvKFDH1EFDUKnEkXds8Axp3aelbhnNQ1OCCUVVjuRcRm76SQI58Y1l+t0d/Vk9JFMlREZmJi6JmBI+2u/wtW3O2WoNzTISqS3uXiQSCDdn4nz/aOFp7LTVnUnUqafr0B7uu6MylqbtUrXGlIyIykscSxP3IEY0P1Db1opA1qlOsxWOlgCqIJuW3BniJ5PYzpv1TYoSu7akiK3/TqrUJuLcFlUC2oBP5gEnR9tTva5XWpUX/AKYb4gEEzCySTLA8+cllKkgKN38/2I7v1Z6DPSqMYZ59z67bwAeSD0qIxI5Xvqm89W/w9U1AGdWxeIC1CmCVgSDBGMwCvGnfT9sXSuN1SD1HZqiWWrJEiQ2LSx5J5nI50L01HSlUR6bMqUptdBb7hlTbxN3SRMRjwdFuCVNevmZKfKZ5ne+rK8XBwbruZwZLLOMgnEg9vGfXOU222qD3L1SDQLZm5R9Pb9TD4g+NZnt7dNqy1dslWqWMVUIBtJkEzDLHHccZ0n6iu39qgP5pQfULvpJCsQCQQSZP5GqTS1KilixIOULb5HfTvU6FZSpWASsi49TYDEGYUgAGeME6c9eBpVau4ZWqUzim1kiblAa5anSRavUQC1xHjXlfR9qzk1KNSmtUi1aZCgsIIIKwFLHtkE851ufwz6szU6y1SzXUyQsdV8AKVByCbgAeII0Zaajlf4FjqOSSfPz5Qba+3uKeL5aogchiTdA/UJYXQ3IEGOJ0XYsyMyMeEdwrJ0kwouQr9UAMYgRjSSUK9r06Nr+5BS4klYHVZeOWgT9gZODra2u+qCgH3XStOlaC0yxJ4IiQykKt3cMSZwRObpfLKR5VmXvBBpMgWoKRF1jA9JJcBgSOmbYEYAXM65vd1/iadSoXe84NJugEiPpiDMYN0nvPnQp1lCVKixBEqO8gyST3MxHPEcZ0jt6j2SCzsoMLGGmVaCotHc2/qBPONFP6BlHp3Kem0q1JKtGkFIqqxPuG2QI6CQYGA4DY4PHOieo7klab0lVVCQqMJYjIPtnkqQTz4Or7JK70xVaiwoR1FmBcLB6lCqpt4zkwBHeUPV0aU3FJ5pSSY+lSk9UcQYwMgyADBADLMsk/0xwY+/31KoBdTCuuDAMEHuZYGR2x/mNejSkDQp1WgXU2RgSGVQpYERMw0rMmRkSO+PVrpUao4NNgAFWaUlyVgQI7QeokRKnJjWptaNZUqowVQiBipQdypkWTMjBgk+QCQdU1OET0+WObGkntWPFN0LFlRvoW20Ey12FAMjP55WSgqn23YBaoAJBEkSxuZQB1DIGZMgY41XZ72orfzGps7qBTjhQMlrmkCoAYjGT44Dut4xqoHRrSesggBlImYyDbP6YmB34kk7ZdtUH3KLTdabf9ImFgOi8ki5sw2YIecMuBmEqHp6+4GWsy07whY9HPgnED5OIHnT24o3V2pgsFBnrZIZQoYCRIRr0HcD4mRpbbVagDvVQpVaC6C5b7YEhVa2ZBmBzd09tMpVESluKfxBut0GNNUYSxqAoFhicEwFiex7c+Z0r/AAjufc3F72hQb2WQoYgzBA7T8RHxrVr7kBiK60xWBup00uCrjlrh7cmI8GTMd8tNmkVNzTJNpEKCLgzRaDB5UzM3BoGnjLwVwTknvvnyNP1X+IPeyu2UNLADDDClc2kk9LjBmZI76vs6qoWRFpkWgx1EgiZC4kjBIEcEcAax6PqZ91S1MLc4IZVtskyxAgrzi7iA3fhldgfdL0ijICQ4Tj/9CDggAxMSeR2Dgkq4Cp3nktut7QeqKTzSuwtQmJ5IuKsARMxjHAjWl6v6dTpbdSowhgW5ClsFnzhcRJwb57ay625DmpUYq1GakBpYAuIIuHAuZMCAe3GFaWyphLpKqbVJwVbEjlgDDRiQMRjudvAu554Eq9VJGCP67YkZMFTAyMZOcc6NQ9SrUgReSrQyMvmYzOZgFYOYn4Oi16FEuoNNqbBSGtBMkGTUi7OOwJwRE40GhRVKTv1FcKwKwWz0upKm3JIAkYHcg6rarglVMf8AWaC4anlQFcWn6ZAJBBzhpH+mcUq7xBTZRYeoQbnyBOSOQROM8j4Glaij2G6isPBV2UHpKCQOTKtJAmbZ7aT/APjqjVLJBwxjkwOogZkmMxzGhGKap9AynTtI3N8yUyiVkcIVlO7EHHRwbj8/GDyb+mbQmmrJyL2YMFuUWgYOekoQCD4iO+tX1jeB4pkJbaBTBI4dVAMOngdMCPPzl1NxuLHVqqBbSLmWODGB9IIMgkDIM5AjU0212LSxLuRNvROau3Rnk3EG7vxPuduI7RGu6zKm9oAwwdTiQHJA+xu48fEamm2PzFUodaPRbPdbqntlR6FS4VBUvvB9wEkFSCci0xznGO+matOi6Emk1IPUu9uoLuoLAhRMqIm2QDHONLDe/wCHpkVJEOAqqBbYZgrm5M3GGHEY1qU3NKvSutekBcQTkXKzFcwhF0YMcjGdcUub+x1RSS7ifqOxo1HXbI5VlFyqbxZ5l2BWMlrvhBHkL7OgXepRU06iAo4E2ysEAqxBbgkmDIyMwQyu0dpBWSaRVQoAY9UowtyFxJAIMAAjE6t6v6cFUJXuKlmYAuZUEwCWwYiZBniRxGgpVSsO23lBPSmhxVwW29ykKCbbg0i2AbBFgjkr55yvXPVal9trNdJU0zaeq0gFSrAmQYEA+Dzpj0X1MJuXpOhpPVJqioWAyQxuJLGQR2A7nGvK1fXahqo606VQgkrcgLAeOmPv9zI51bT0rnddCc9VRiau9TcNtw7sEagWIWosPEFrpMSGYBRAgkjXN36p7tNq1m3A/le7SJtLnrtCFBg2xJEQVOtf0v8AiL/FlaW42yqEF7BhIJU4wwlRPOcmMxMh9f8A4d23+KuVDTplRWZixtyxuVVCniBkHGMSdZTSltljqLJSauOUxD0baCiytU26fzVBCs6kVFaB04nkg9jiJxmnqO4VN37SUAP5iLKtmPpsm63MCDgY0/6PRoPWpvUpWtUZTTVLiVAm0hmNpHExBz2Otb1D0pvdzTpFHM3wLVKmRPBDQbQc5POTppaiUrfY0dN7fcdr7eiaxpovtg0SS64UEygW0YDgZkEHpB515+vvN2k1L6NamyOOnuQIMQTLSv7k/h7eb8mo6KLnaVAJKkEC0g/bqypBa2BMToDbsVXZB0SjG4ElUcG5lvGQRkgAcRMjUIJrkvLjDMX0jf16daoz082FRatqkyDbcBEsMAjORprdNTprSomnWYESrZV1mJxyJKu2CcqcGdTZ70bao6ku4IuYVH7Gw9QI6SFLRAknnGn/APELuKdQZZArARMqMFullOR09pgnMTF5vO6sEYRtbbyA3G6SlSG2G4rregFPhzBGeEJtMsBBnBEDA1gblq20amrzYhlYMTPae3P0kduPL/p60XWqKVSstUFRSZp6MGV6bpkA/jP6SdL+p+t7pCy7gsZxwLI4NoiCT2M+cZnTwjTpe9/sJNqreOzXH3BeoGjWNNkcS7EOIBIzOFw0ZxkzA1Tb+9QZbWuMQC6vCwSbYMNBtgggSCRGNdbe7dmu9tQQe1MC7z1YgjHC9yMc63q+yZ6VGizX5Ys/D9ZM4KkgCGJ+xJiYDyltSTEUdzbX0C1dszU/5dKiQ3UUIkq4FpdSZBDckQCYEwZ1j+npWLliqtCv0ggBBkG1TC3TkLIOZ5IOtjYb0UtvXSS1PApNUQyGiSuTwIH9I540ptawquTRrDhbQ0Egjk9eQhzgHm0wZxGLeU+CzXFc+wg2zqtUvRLarVJNKVNM8tyGkYzHeR3OtZ9yalFBUvSoS6XEg8XA28CfqEA+eeRz0uo9P269N/c62CgqBaxNsMRGLRHYiW8nUoe8XcUwgQz01FcXdRYFWIxkLgf0iZ51pO/YMYtcdTL/AIa3qe6A1QNDKQx5IMAqZEFRHBiJMc60d9QbmmqM7MVbpMETCkhQAQbibjnOc8A3mzB/l1EX22JKsCl6VGECCoW5SRJHk+Ro/pitcKY4VRyoIgAgzni6Y5j4A0ZP+oWKf6WhD1L0oWIDUAheGbAIJkhmjEWmO0Nzk6T9H25bppbiGcpIkBiBJhT2Ijn7eY16n1naLalVS91MyigSsmBBDKSIYeREwI7eDTZMtQkq1wJbiBHOR2APPbT6ct8MslqLZPC+p7ipSVkaFi6wVqaA3VOnkAiEUtz0kDkTnXlK+3pUnDI8DMotQFlYEgYjIjMkcYwdN0d69OqJrFsKmVICjuqsDgAyODxpvdlq5ZrE9ymgIcDLWwCSwEWxcTJnAxoxTjhmkoyyji7QVS6XqakZAAXjqNsdIwoUhvAxydZnqze2SgQWEsQOOGOCIiF/pjBJPedM+i+qX1qdIrSRS31ZGTI6WnpkEjv8zoO93iNSCsznhw4iSzYIaD4APP8ApopNSyK3FxwI0t28oxM+019pH/cMT4+Pk60djXWuagd/bqr10CrxD5YAeRhRzI55kEH+JpUiliFyMOZzB5U8qRBIJ/v3O/s12wpVP8XtqrEsvsVKWbUIM/SYIXm3k+BEhpNLoIovvfcxvV/echummCgZoyJk5kDAJ7doHjTKBGd0CxSYN0ZJp1IALFcEJJmYMZAggaLSXbhepJWbQRk3QWBpkxKM2MmRiYnEOzZqhLof5bAuq1DJBjKxA7huPE55XcupVQfTIanvfbApmmz24ut5A4/TkRGe/PfU0y9KqCQtYsATBPJ+8LGpqO6PYvtl5lN9/FV+4oCkAAuKhYmCWwXwQTycft51f+PNgfYWpAADQQpOSwHE9sQMfMZ0FvSqA3CLcyPUh6JVSRHJnsyH4Ej7TrQ9d3LJR9zcG4Ki2qIsqOTNwnOLTGJBBIGdSbUZQcA8wkpf8Mn+A/4kWjWrNuapkqJJlibcRM8/8+NaH8Q7ytuD7tJFscU0VL1veTcpKnEHsJJHxmKD0anWoq4QNVqAMJaQFN0lmXIiMyDBWMTrMWi9KolUAMFuYJeuFUWqxBzJhoIuwGI4OmqEtTeufMWpRik/oMesbjdKWWqiPR+glgvQYHSGgAY4zPOZ0nv/AEfdLFRxNPJmkVJCkyeDJInvPbTm62boGG4YlXeXpUw4AYiZWGtgcT3ktnWpSq0mo01p1oY0/wCXjBFMksUBEXEDH0mAeZ0+9wS2pf4A4qbe6/I8psQFZgrOtVnUD3AtljdJNScjk54yNeg9WNSoEAch0UCoA4tQLcCAggySI4PzyNW2/pxG7FYKrU3UqhX9DukrAbk/uJu8HXK27X2Hq00BADIpCjIWJqdXYk8TOO9phZyuSkl8Y0I0mmwdH016ft1dvdcq9ZqOShSoLg9MQIYzJjpHzk616Vb3VSmQVSwCVqEGSyhp6oIYYB5FpH6s52wpCiIUkU6oDoCZ4GBgxeotlATIZfJi+/3QN3uAJZHSTDXcoRbOck9oxMHlJJyf7jx2pfsN+sCgy1XSpWlQgAwrArgFCYNpuN1wnII4GsP0PesSoJDNHSA4lVTpBKwDcQORnMn45tahqO+4qkmnLLVAttKkgQWWByR1D8aS9T9Eq7dlqL/MUHr7EHBtdZMSAP2zq8IKtjfzsRlJp70eg31PbbxQpuFVKQZXki+4wF+gi26MkYznB1k7DbbhCqu9QJTNvRaSLiSLGziASTAIjgwNF9CdXouShLOUVSpJgIwhSVBZV+nn+hQOTqm92rVTRpnoJeqksAMxdkkyA8Y7fUfjSrDcOgcOp9TnrNPcCpTQVFLMvMxcRJOMW4gQMGPwEqHrzrSFA05jBZzdHxbAB79zyPE6PX9SVhDNeoYXgk3BgCtwYZGTxEZPzCdb0aoAzrkH6bMzbgxBlSDGcggj83io1UiU3K7iylPdlpWmn0gubKYycAtgYHacc9u/G3+4poyJgPyQOsgcqWyQs9sTOZ1z0gtSqqQG/WlQlrcnpie0YMmJII1ob3epYCGBcBgIlTMFTeCvPBPY4i3Rk87asWGY3dGhU9T25Ae1qVeyyo0g3EFbTAMOek9XkrPwgd9YCrbZahqEujGR0tAEWi85BzdM/adI1tyZpmrTuCg4Y4a7MtC57nycZxoVNBUamgqsD9KBpASZbDT3Yn9zwNLDSSWQz1W3SPR1d4atF1NJab0gjllBdWjJnmRmIJmOe+tmk6VRaW6XxAuk3MRhR1e14aZA79OvOfw5smo1CwdTBQhQSZIa6FIGZRanb6WPnW1ttkBBpvUVw19GqyyFaoYCsIEW8jIEkYJxqGrBcWV09RvNGLvfVKgqpWvo1ELFRkBTbAlyIz9LEjnHxrKX1RwC+Bkywk4bkFgcT8dx4GvQbnYGotZmVWakqFke4FGIJaDzZkEZIg4gZ1hbvdmjVZDTU05wrCRAGOe8R4GBxqunteKJ6jks3g1j6lVWpFKr/LdqkvJhwsECQOYMfmcEzou234pqpf2y5IILKFME9QN10EDkEZVlJ7687t6tUEMKkvTqgBCxBJ7Fe0Yj4xrU3Bp16X8yUqO7qWuBiwD/AKkGCJLRABggidaUEnQYzbVnPUNkLalYoBTNQ+2yOVnkEFWmDyeOTE50t6e3tpUqclFU4PKMQDB7m4obQQRBzmNXanXQulQfy2p/UhwF5BDA5yVJBknE6zN7XckUzclsAgdwIAJgwcAZHMzp0rVE5us1k7vtlLX0YZIUseAD3kSSBP8AnGlVQFwjkIs/VGIPfHMaeqb4qfbqpdkGCpDfDKYkY/B+dVY0/ZJa1WYgqYFwAnkgccCBEzOnTaQkoRttP1Kbv0t0q+yovYwQUAMg+P8Aac/nTnpwqUlqI7fyngFgrG0+CoyrGYgjP2zpPY0gpJlj1KL5hQM/USMTGBzg6dIrUahrQ3tghLiDa4vkcfAEA4xHxpW7wzJV4omm24DMKKhDmGdIBZsG8iYOcdpPcRmVEZgGyc2sG78lfbJWSpMlVM4gZxrCrbimHLX1BMkkKJzzHAnntidNUPVhUUIQCyEWK2SxYxd2UsLiYKzxnB0v5dcDfnrqbtNyoAKpMDm8c58H/PU0DaU69VBU91OqT1IJ5/8AHU1FyinlnYlJq0G2fqLtQopUp1XFBKbgASCCQysWPAthIHdjgQBrE324rU91USiavUxupMSxY/8AckZWCYkZAB16yhTNNlDWnb1aigMyFWReq1WOGBLKhg9zPJkze+u7ddwtFi3WXp1mBYMpBtGFMwwAMjtHmBOOp46UbElDwJuVGT6xVpoaTrtvYYLFRllQQYwgDAk/UCFnmD30f+H/AFgWUVbPW/thAQWYk/WItC9QwJ/ti/8AENG5qW2FSwVXWEY3GF/l3BoJiU85z4M52/8A4Zr2VKTMjNQC2hZkhs4MDmDjmZ86ZOLglL4vjM3JSuPxmj6VfuGq1KVR6NSkVAAytxMG6SQ2JgjM/GtDdbyK1CmqJaoCsacCDMligEhDIkHntETry3pe8WkfZFJiDaRUCNNxwSRAYCTETmBHzteubtKe5UuAvtLkyAzMyqQ6oYuUEZGASZA0s4vfVYrA8Jrbd5vI9T3FN2FjUwwFqHKrTfqABt+ggYHBAnIORnUd5TpOadIVUfJky4CkNmxuLJHwf8zVPTBXd1r2QKd4qUyecGGmOermY6gCIjQPQqjO9c81IDKzKqv7eQDcQGBAAmSZgiMzoKkmFtuSOkrRqzTqCy/2yqjAZ1UAxx8kxyMkmNU9cpK5rqHpmBItZRa8Cb7hLiIhxjMcgaz/AHjRAanU9zDgf9yn9R5NxHfm0LwdNptqe727tTZveLBmpkrByq94wJkH7iJzqtU1J8dybe5OK5FfSN39COEPtm1XgRn9U/TNoABI7ZnttVqb1qPsmrczdRLIGYyY+oHMNcY5z+/iVo1KbsvUrCLkIOeMFRmO/wBte39OqIyKWJW0qVKFe1r8HkAkiO3kRptdVTQNBqtsiVtoDUWqQgKKtP8AlmJKXSxESWHbOLe+sqt6sairTdFYOYsNwYeOrHVcZKj+nvxrTFKpWaootUwSzFlAlj3W8G4QckHgjMjWFu6IWHdWwBBx0uCCFB7EgkiZ4yO2k01f6h5tJeEQ9W24o1DYWJkra6Nd2z1DMk9hjRT6mIXBYsgDgm20+UZcngYIPJBnXW3n+I6DeWBWGxK/1kGRJZiABB7d+a1vTEghndWuYHElYP8A/ophgSJcniAT3x0p4SlycubbhwexKEPWrF4V1Bv5AWFM5AugXDMnE+deH9T2dRI9xTDNAfsc5gg4xBg+Tr1npdOpQNVK1teh7TAYWYAmm0HlPrA5yW+DpL1D0+adyk06YFtNXDAACCTkSFLd57jtxz6Mts+fn8l9VbomLSYDrLyQotkBlIBgBp+nA/y86Q3FfAwyzhj5j+3bTqbF7LrGKyAXBFoJGA0TB8ftpEG/+WiTIGFUknvIjMx4/wA9dsaOLUs9fT9RSjtvZ9sCpUptczRaW+pZJ7/UJHLKRyMLf4s7eg6o8rWpUyVJkBjFyhhxKz88REDU226fdLRZqdJ7Q1Fkg3GFuvxBHMY/VHkaGd6t1X2advuKwamyi3AJJUqIEFWzEZ+88ij39/8AJ1OaSu8GpR3X+Kek6OhdVa+hbDWryS8ksYOJPJMap636XSH/AElBKBiyCnbLEC20ktcAA3SGnpXpnOsb0St/h9wrLbNwtJQSR2BJkLyDcPA7TrYpVaL1Hq0S9GoTUlWe4OYJYwZDdMkFT2+x0XGUH4eBVJSXiPI7UByguKHMsRIxmRH2b9hphAVDrUZYqKSCRJmfqCgzHME8/fWrftqVUvVRfcAYgKCVkyoMMYJUZIgdQHMnSO09IXcXxVYVh1AvEMvGT2jp78HvGrblVsltl0yWPqNbbqEacge2xW2V6vpkTGZ+NOes7xK1KiAVX+UTaWjqLhZ4gwVOOYJPzpH+IN5UrLRSqBFFSikSzEkDmcibR9pJkzpepVKKqhj9MQykECZ+ZE4Bk8njsFC6fDC9RxuPKNbasiVUNUlQaLUjDAqQQZzNwIJUZH240L1P0qsh9sElSt5EKDbFxtjoYDvae/GvN1EIYW9/+ET3judevf1zeNtxt6dlVQQlxBWoCQYgloiAQD9xjGtKLjwaLU7bTEfRajs1UqpCUxJCC0sVxHfOT9+Ps16hXRqidavcCtQe3aYGVg8mDB/1MjSj+qVFFVdxSJLrCwwuW0wOodgVYEcnOi+hv7j2U+klw4FQ9DFZjqAup1PDrzwREyJL+pjRrhGf6t6LXotawXAlbSCIxnyM+QPGl9vclan7ilYIgRDZODnk9/zOtqstXbPUoBgt9SQ5aZi9b1mTaWyZ5gcAaU3HpT1bWVh7jKSOAGKiDnABMN5zAnIgqfcSeneYnpBQH6b7TlbUkWnKwRM4j/1xrugenr6mKagbOo4jDWAz+Z1zXM9N3yi6cOr+5qbvcLW9PVq1SrSCuXEQSSTABtjpw3AEADBONee3P8NP/hW3fumplagDHJWMkzPVweeP21NTUd708x6yLKKks9rNn+HfW6NZadWvLVqbNTkgm266ohHaQFqCe06V2O6Shud1t6oPt7hnF6mSA4lR1Am6GA8Seca5qapLTX5jXShIyb01Lz+5KFI0qrIBUpVijmj7jXKUF83WM0MoDR8/B0H0iiRuSCUd4hrlM0/bsPQZi4gwG5Fs+NTU0E7i35DpXKvM00pF0qNVS+mr1KdQAx1AgrbkdJEs3YgARwNZ/rHq6UTSajSW5UZCTElThpMBcQwChQBOpqa2k7lXT/QJrwuXUw/4g3tGr7Ro3KQp91CICvJ6hmOoZMd5PJOvQ+j7E09ulYuQrJi3PUxkBgRMKfBM4+Zmpq+v4YRS7kPw/icpPmhf+I6q1UpVce+9QI5gi1rQY79OQIBjnTG12qozI+WKGIJyCQxGTCmQpnOD54mpqUpNJJeZ0Rinb9BDc7400JJboc00blXsfIdWJaWAERgQMiTA63s1KFWsPc/6wLqjyAXujpqL9QOJBMzzqamrRVK/P9znlJt7fK/oedKlGuTtJBPwe4847a9R/BfqykslUEkLN45xAgmQSIx++pqar+ISemyX4eTjqYGqdFd9U3CNVZVNQLTxLSqgQciAwE8xIzGJxDsapRgHtByiDKNlVbkkiWAkHH4zqamop7cLyKrxN35k2W+JpvQB9ulf7jESc4I7yQDbHHA551n7vb1KLF5AtIg85Mx/ZWP41NTVuJ13JS/893VBvTfWCAoYFgDLjyQZEEEESJUx2+Rr0tLc0GtrI1UrULLUDBbg0HpJHMKxN2Z6pzgzU0urBDaUntyYn8QbMpZyVC00unOFBHxwRmO3bRPQ/Smq06tR6opUyImC09Sg4Bn4+Z+51zU1ozb07JzilOjX/iDb0QRt9wQKlq1PeVclbeoFQCCblu+2OdZPpDLRZKd5K1FBJiUyAQjIRcRnJBHIwY1NTSR/SVXK9aHvUvT2qqpYgPTUgunSJQsCs5YxgTHCkzmNL7ypRFuyqOWamzC4FjDEnEMmQCYxE/bU1NHTe5ZBq+CeDq+gUqLrTqK1V6rGiokKKbdJuGGlutY4AE8njF9N2kuwNRw1GWaFECybuW7RxBkT9j3U1tOblG32BqQUZpLuxvf0mQE1qdOIEOk5N0Ex2JCueIz8xo/rXpgpuf8ADsWpsgqf0leAwEnjrGM4PxrmpouTtDwXPsP7P+d6e5YAHasWwB1JglZg5yfvx3nRPSKa1HZ6LAUx1HblYhCFZirZAK3Aj7d+NTU1KeFKu/8AA6zqRT7Cu83KUHak5rEqSemqwHV1CBGMEampqa7Foxas4n+K1FhM/9k=" alt="Forest Soil Closeup">
+                        <div class="soil-content">
+                            <h3>⛰️ Mountain/Forest Soil</h3>
+                            <p class="soil-desc">Found in hilly areas. Rich in organic matter (humus).</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: Dark brown to black</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Texture: Loamy with forest litter</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for: Tea, coffee, spices</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions:across the Himalayan region, particularly in the districts of Dehradun, Almora, Nainital, and Garhwal</div>
+                        </div>
+                    </div>
+
+                    <!-- Saline/Alkaline Soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVJEtpAt1TvU0i6e2ghNvozrD4fbzB9GPjDA&s" alt="Saline Soil Closeup">
+                        <div class="soil-content">
+                            <h3>🧂 Saline & Alkaline Soil</h3>
+                            <p class="soil-desc">White crust on surface. High salt content. Also called Usara soil.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i> Color: White/grey with salt crystals</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Texture: Variable, high salinity</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for: Salt-tolerant crops</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions:  Bhikiyasain block of the Almora district.</div>
+                        </div>
+                    </div>
+
+                    <!-- bhabhar region soil -->
+                    <div class="soil-card">
+                        <img class="soil-img" src="https://www.boughton.co.uk/wp-content/uploads/sites/14/2019/07/Peat-Soil.jpg" alt="Peaty Soil Closeup">
+                        <div class="soil-content">
+                            <h3>🟫 Bhabhar Region Soil</h3>
+                            <p class="soil-desc"> Due to high sand and gravel content, the soil is extremely porous, causing smaller streams to disappear underground.</p>
+                            <div class="soil-char"><i class="fas fa-palette"></i>  Composition: Primarily composed of unconsolidated rock fragments, boulders, and gravel deposited by mountain rivers.</div>
+                            <div class="soil-char"><i class="fas fa-layer-group"></i> Low Fertility: The soil is generally coarse-textured, excessively drained, and poorly suited for agriculture, often supporting forests with deep-rooted trees rather than crops.</div>
+                            <div class="soil-char"><i class="fas fa-seedling"></i> Best for:Deep-Rooted Large Trees, Decidious forests.</div>
+                            <div class="soil-char"><i class="fas fa-map-marker-alt"></i> Regions:Siwalik Hills</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i> Swipe to see more soil types <i class="fas fa-arrow-left"></i>
+            </div>
+
+            <!-- AI CAMERA SECTION (now with soil type + fertility) -->
+            <div class="ai-camera-section">
+                <h2 class="camera-title">📸 Did you get your soil type?</h2>
+                <p class="camera-subtitle">Click a photo or upload soil image - AI will predict the soil type and fertility for you!</p>
+                
+                <div class="camera-container">
+                    <!-- Camera Preview -->
+                    <div class="camera-preview">
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="placeholder-content" id="placeholderContent">
+                                <i class="fas fa-camera"></i>
+                                <p>Camera preview will appear here</p>
+                                <small>Click "Start Camera" to begin</small>
+                            </div>
+                            <video id="videoElement" autoplay playsinline></video>
+                        </div>
+                    </div>
+
+                    <!-- Camera Controls -->
+                    <div class="camera-controls">
+                        <div class="camera-buttons">
+                            <button class="camera-btn" onclick="startCamera()">
+                                <i class="fas fa-video"></i> Start Camera
+                            </button>
+                            <button class="camera-btn secondary" onclick="stopCamera()">
+                                <i class="fas fa-stop"></i> Stop Camera
+                            </button>
+                            <button class="camera-btn" onclick="capturePhoto()">
+                                <i class="fas fa-camera-retro"></i> Capture
+                            </button>
+                        </div>
+
+                        <div class="upload-area">
+                            <label for="imageUpload" class="upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload soil image</p>
+                                <small>or drag and drop</small>
+                            </label>
+                            <input type="file" id="imageUpload" accept="image/*" onchange="uploadImage(event)">
+                        </div>
+
+                        <!-- AI Prediction Result (now includes fertility) -->
+                        <div class="ai-prediction-result" id="predictionResult">
+                            <span class="result-badge"><i class="fas fa-robot"></i> AI Prediction</span>
+                            <h3 id="predictedSoilType">🌾 Alluvial Soil</h3>
+                            <p id="predictionConfidence">Confidence: 95%</p>
+                            <p id="predictedFertility"><i class="fas fa-chart-line" style="color: #1f694a;"></i> Fertility: High</p>
+                            <p><i class="fas fa-check-circle" style="color: #1f694a;"></i> Best for: Wheat, rice, sugarcane</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="back-home-btn" onclick="showPage('home')"><i class="fas fa-home"></i> Back to Home</button>
+            </div>
+        </div>
+
+        <!-- AI PREDICTION PAGE (unchanged) -->
+        <div id="prediction-page" class="page">
+            <div class="prediction-container">
+                <div class="prediction-header">
+                    <h1>🚀 Get AI Prediction</h1>
+                    <p>Enter your farm details for instant AI analysis</p>
+                </div>
+
+                <div class="prediction-grid">
+                    <!-- Left Column - Farm Details Form -->
+                    <div class="farm-details">
+                        <h2><i class="fas fa-tractor"></i> Farm Details</h2>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                            <select id="location">
+                                <option value="Ludhiana, Punjab">Ludhiana, Punjab</option>
+                                <option value="Amritsar, Punjab">Amritsar, Punjab</option>
+                                <option value="Jalandhar, Punjab">Jalandhar, Punjab</option>
+                                <option value="Nagpur, Maharashtra">Nagpur, Maharashtra</option>
+                                <option value="Aurangabad, Maharashtra">Aurangabad, Maharashtra</option>
+                                <option value="Karnal, Haryana">Karnal, Haryana</option>
+                                <option value="Hisar, Haryana">Hisar, Haryana</option>
+                                <option value="Mysore, Karnataka">Mysore, Karnataka</option>
+                                <option value="Hubli, Karnataka">Hubli, Karnataka</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-seedling"></i> Soil Type</label>
+                            <select id="soilType">
+                                <option value="Alluvial Soil">🌾 Alluvial Soil</option>
+                                <option value="Black Cotton Soil">⚫ Black Cotton Soil</option>
+                                <option value="Red Soil">🔴 Red Soil</option>
+                                <option value="Laterite Soil">🧱 Laterite Soil</option>
+                                <option value="Desert Soil">🏜️ Desert Soil</option>
+                                <option value="Mountain/Forest Soil">⛰️ Mountain/Forest Soil</option>
+                                <option value="Saline & Alkaline Soil">🧂 Saline & Alkaline Soil</option>
+                                <option value="Peaty Soil">🟫 Peaty Soil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-wheat-alt"></i> Crop Type</label>
+                            <select id="cropType">
+                                <option value="Wheat">🌾 Wheat</option>
+                                <option value="Rice">🍚 Rice</option>
+                                <option value="Maize">🌽 Maize</option>
+                                <option value="Cotton">🧶 Cotton</option>
+                                <option value="Sugarcane">🎋 Sugarcane</option>
+                                <option value="Groundnuts">🥜 Groundnuts</option>
+                                <option value="Pulses">🫘 Pulses</option>
+                                <option value="Tea">🍃 Tea</option>
+                                <option value="Coffee">☕ Coffee</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-chart-line"></i> Soil Fertility</label>
+                                <select id="soilFertility">
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-cloud-rain"></i> Rainfall Pattern</label>
+                                <select id="rainfall">
+                                    <option value="High Rainfall (>2000 mm)">High Rainfall (>2000 mm)</option>
+                                    <option value="Medium Rainfall (1000-2000 mm)">Medium Rainfall (1000-2000 mm)</option>
+                                    <option value="Low Rainfall (<1000 mm)">Low Rainfall (<1000 mm)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Season</label>
+                            <select id="season">
+                                <option value="Rabi (Winter)">Rabi (Winter) - Oct to Mar</option>
+                                <option value="Kharif (Monsoon)">Kharif (Monsoon) - Jun to Oct</option>
+                                <option value="Zaid (Summer)">Zaid (Summer) - Apr to Jun</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Recent Predictions -->
+                    <div class="recent-predictions">
+                        <h2>
+                            <i class="fas fa-history"></i> Recent Predictions 
+                            <span class="demo-badge"><i class="fas fa-database"></i> Demo Data</span>
+                        </h2>
+                        
+                        <div class="predictions-list">
+                            <!-- Wheat Prediction -->
+                            <div class="prediction-item">
+                                <div class="prediction-icon">
+                                    <i class="fas fa-wheat-alt"></i>
+                                </div>
+                                <div class="prediction-info">
+                                    <h3>Wheat</h3>
+                                    <div class="prediction-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> Punjab, India</span>
+                                        <span class="risk-badge risk-low">low risk</span>
+                                    </div>
+                                    <div class="prediction-date"><i class="far fa-calendar"></i> Mar 15, 2026</div>
+                                </div>
+                            </div>
+
+                            <!-- Cotton Prediction -->
+                            <div class="prediction-item">
+                                <div class="prediction-icon">
+                                    <i class="fas fa-tshirt"></i>
+                                </div>
+                                <div class="prediction-info">
+                                    <h3>Cotton</h3>
+                                    <div class="prediction-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> Maharashtra, India</span>
+                                        <span class="risk-badge risk-medium">medium risk</span>
+                                    </div>
+                                    <div class="prediction-date"><i class="far fa-calendar"></i> Mar 14, 2026</div>
+                                </div>
+                            </div>
+
+                            <!-- Rice Prediction -->
+                            <div class="prediction-item">
+                                <div class="prediction-icon">
+                                    <i class="fas fa-bowl-rice"></i>
+                                </div>
+                                <div class="prediction-info">
+                                    <h3>Rice</h3>
+                                    <div class="prediction-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> Haryana, India</span>
+                                        <span class="risk-badge risk-high">high risk</span>
+                                    </div>
+                                    <div class="prediction-date"><i class="far fa-calendar"></i> Mar 12, 2026</div>
+                                </div>
+                            </div>
+
+                            <!-- Maize Prediction -->
+                            <div class="prediction-item">
+                                <div class="prediction-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="prediction-info">
+                                    <h3>Maize</h3>
+                                    <div class="prediction-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> Karnataka, India</span>
+                                        <span class="risk-badge risk-low">low risk</span>
+                                    </div>
+                                    <div class="prediction-date"><i class="far fa-calendar"></i> Mar 10, 2026</div>
+                                </div>
+                            </div>
+
+                            <!-- Sugarcane Prediction -->
+                            <div class="prediction-item">
+                                <div class="prediction-icon">
+                                    <i class="fas fa-cane"></i>
+                                </div>
+                                <div class="prediction-info">
+                                    <h3>Sugarcane</h3>
+                                    <div class="prediction-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> UP, India</span>
+                                        <span class="risk-badge risk-medium">medium risk</span>
+                                    </div>
+                                    <div class="prediction-date"><i class="far fa-calendar"></i> Mar 08, 2026</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Button -->
+                    <div class="prediction-button-container">
+                        <button class="get-prediction-btn" onclick="showPredictionResult()">
+                            <i class="fas fa-robot"></i> Get AI Prediction
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Demo Note -->
+                <div class="demo-note">
+                    <i class="fas fa-info-circle"></i> Demo Mode: Showing sample data. Click "Get AI Prediction" to see demo result.
+                </div>
+            </div>
+
+            <!-- Result Modal (unchanged) -->
+            <div class="result-modal" id="resultModal">
+                <div class="modal-content">
+                    <div class="modal-close" onclick="closeModal()">×</div>
+                    <div class="result-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h2 class="result-title">AI Prediction Result</h2>
+                    
+                    <div class="result-details">
+                        <div class="result-detail-item">
+                            <span class="detail-label">Location:</span>
+                            <span class="detail-value" id="resultLocation">Ludhiana, Punjab</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Soil Type:</span>
+                            <span class="detail-value" id="resultSoil">🌾 Alluvial Soil</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Crop Type:</span>
+                            <span class="detail-value" id="resultCrop">🌾 Wheat</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Expected Yield:</span>
+                            <span class="detail-value" id="resultYield">3,200 kg/hectare</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Profit Estimate:</span>
+                            <span class="detail-value" id="resultProfit">₹45,000 - ₹52,000</span>
+                        </div>
+                        <div class="result-detail-item">
+                            <span class="detail-label">Risk Level:</span>
+                            <span class="detail-value" id="resultRisk">Low Risk</span>
+                        </div>
+                    </div>
+
+                    <div class="result-confidence">
+                        <i class="fas fa-check-circle"></i> AI Confidence: 94%
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn-outline" onclick="closeModal()">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="back-home-btn" onclick="showPage('home')"><i class="fas fa-home"></i> Back to Home</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE (placeholder) -->
+        <div id="dashboard-page" class="page">
+            <div style="text-align: center; padding: 100px 0; background: rgba(255,255,255,0.8); border-radius: 60px;">
+                <h2 style="font-size: 48px; color: #1f543b;">📊 Dashboard</h2>
+                <p style="font-size: 20px; margin: 20px;">Analytics and predictions - coming soon!</p>
+                <button class="back-home-btn" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- REGISTER PAGE (unchanged) -->
+        <div id="register-page" class="page">
+            <div class="register-container">
+                <div class="register-header">
+                    <h1><i class="fas fa-user-plus"></i> Farmer Registration</h1>
+                    <p>Join AgroPredict AI and start your smart farming journey</p>
+                </div>
+
+                <form class="register-form" onsubmit="event.preventDefault(); registerUser();">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-at"></i> Username *</label>
+                        <input type="text" id="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> State *</label>
+                            <select id="state" required>
+                                <option value="">Select your state</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Odisha">Odisha</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password *</label>
+                            <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Confirm Password *</label>
+                            <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-tractor"></i> Farm Size (acres) - Optional</label>
+                        <input type="number" id="farmSize" placeholder="e.g. 5" min="0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-seedling"></i> Primary Crop - Optional</label>
+                        <select id="primaryCrop">
+                            <option value="">Select (optional)</option>
+                            <option value="Wheat">🌾 Wheat</option>
+                            <option value="Rice">🍚 Rice</option>
+                            <option value="Maize">🌽 Maize</option>
+                            <option value="Cotton">🧶 Cotton</option>
+                            <option value="Sugarcane">🎋 Sugarcane</option>
+                            <option value="Pulses">🫘 Pulses</option>
+                            <option value="Vegetables">🥕 Vegetables</option>
+                            <option value="Fruits">🍎 Fruits</option>
+                        </select>
+                    </div>
+
+                    <div class="terms-check">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#" style="color: #1f694a;">Terms and Conditions</a> and <a href="#" style="color: #1f694a;">Privacy Policy</a>.</label>
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-user-check"></i> Register Now
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 20px; color: #2b6242;">
+                    Already have an account? <a href="#" onclick="alert('Login feature coming soon!'); return false;" style="color: #1f694a; font-weight: 600;">Login here</a>
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="back-home-btn" onclick="showPage('home')"><i class="fas fa-home"></i> Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div><i class="fas fa-leaf" style="color: #1f6742;"></i> AgroPredict AI — smart farming for tomorrow</div>
+            <div class="footer-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('soil')">Soil Classifier</a>
+                <a onclick="showPage('prediction')">Get AI Prediction</a>
+                <a onclick="showPage('dashboard')">Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Page Navigation, Camera, Weather, Prediction, and Registration -->
+    <script>
+        // Page switching function
+        function showPage(pageName) {
+            // Hide all pages
+            document.getElementById('home-page').classList.remove('active-page');
+            document.getElementById('soil-page').classList.remove('active-page');
+            document.getElementById('prediction-page').classList.remove('active-page');
+            document.getElementById('dashboard-page').classList.remove('active-page');
+            document.getElementById('register-page').classList.remove('active-page');
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active-page');
+            
+            // Update active nav link
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-soil').classList.remove('active');
+            document.getElementById('nav-prediction').classList.remove('active');
+            document.getElementById('nav-dashboard').classList.remove('active');
+            // No nav link for register, so skip
+            
+            if (pageName === 'home') document.getElementById('nav-home').classList.add('active');
+            if (pageName === 'soil') document.getElementById('nav-soil').classList.add('active');
+            if (pageName === 'prediction') document.getElementById('nav-prediction').classList.add('active');
+            if (pageName === 'dashboard') document.getElementById('nav-dashboard').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Interactive buttons
+        document.querySelectorAll('.predict-btn, .cta-button, .btn-solid').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (e.target.closest('.predict-btn') || e.target.closest('.cta-button') || e.target.closest('.btn-solid')) {
+                    alert('🌱 Demo: AI prediction coming soon! (interactive prototype)');
+                }
+            });
+        });
+
+        // Set home as default
+        showPage('home');
+
+        // ========== CAMERA FUNCTIONS (updated to include fertility) ==========
+        const video = document.getElementById('videoElement');
+        const placeholder = document.getElementById('placeholderContent');
+        const predictionResult = document.getElementById('predictionResult');
+        let stream = null;
+
+        // Soil types array for random prediction (now includes fertility)
+        const soilTypes = [
+            { name: '🌾 Alluvial Soil', confidence: '95%', best: 'Wheat, rice, sugarcane', fertility: 'High' },
+            { name: '⚫ Black Cotton Soil', confidence: '92%', best: 'Cotton, pulses, millets', fertility: 'Medium' },
+            { name: '🔴 Red Soil', confidence: '88%', best: 'Groundnuts, pulses, maize', fertility: 'Medium' },
+            { name: '🧱 Laterite Soil', confidence: '91%', best: 'Tea, coffee, cashew', fertility: 'Low' },
+            { name: '🏜️ Desert Soil', confidence: '89%', best: 'Drought-resistant crops', fertility: 'Very Low' },
+            { name: '⛰️ Mountain/Forest Soil', confidence: '93%', best: 'Tea, coffee, spices', fertility: 'High' },
+            { name: '🧂 Saline & Alkaline Soil', confidence: '87%', best: 'Salt-tolerant crops', fertility: 'Poor' },
+            { name: '🟫 Peaty Soil', confidence: '90%', best: 'Rice, vegetables', fertility: 'High' }
+        ];
+
+        function startCamera() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function(videoStream) {
+                        stream = videoStream;
+                        video.srcObject = stream;
+                        video.style.display = 'block';
+                        placeholder.style.display = 'none';
+                        video.play();
+                    })
+                    .catch(function(error) {
+                        alert('Camera access denied or not available. Please use upload option.');
+                        console.error(error);
+                    });
+            } else {
+                alert('Camera not supported on this device/browser.');
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.style.display = 'none';
+                placeholder.style.display = 'block';
+                stream = null;
+            }
+        }
+
+        function capturePhoto() {
+            if (stream) {
+                // Simulate AI prediction after capturing
+                setTimeout(() => {
+                    const randomSoil = soilTypes[Math.floor(Math.random() * soilTypes.length)];
+                    document.getElementById('predictedSoilType').innerHTML = randomSoil.name;
+                    document.getElementById('predictionConfidence').innerHTML = `Confidence: ${randomSoil.confidence}`;
+                    document.getElementById('predictedFertility').innerHTML = `<i class="fas fa-chart-line" style="color: #1f694a;"></i> Fertility: ${randomSoil.fertility}`;
+                    document.getElementById('predictionResult').style.display = 'block';
+                    
+                    alert('📸 Photo captured! AI is analyzing soil...');
+                }, 1000);
+            } else {
+                alert('Please start camera first!');
+            }
+        }
+
+        function uploadImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('predictionResult').style.display = 'none';
+                
+                setTimeout(() => {
+                    const randomSoil = soilTypes[Math.floor(Math.random() * soilTypes.length)];
+                    document.getElementById('predictedSoilType').innerHTML = randomSoil.name;
+                    document.getElementById('predictionConfidence').innerHTML = `Confidence: ${randomSoil.confidence}`;
+                    document.getElementById('predictedFertility').innerHTML = `<i class="fas fa-chart-line" style="color: #1f694a;"></i> Fertility: ${randomSoil.fertility}`;
+                    document.getElementById('predictionResult').style.display = 'block';
+                    
+                    alert(`📤 Image "${file.name}" uploaded! AI is analyzing soil...`);
+                }, 1500);
+            }
+        }
+
+        // ========== WEATHER FUNCTIONS ==========
+        function switchWeatherTab(tabName) {
+            document.getElementById('weather-today').classList.remove('active-content');
+            document.getElementById('weather-week').classList.remove('active-content');
+            document.getElementById('tab-today').classList.remove('active');
+            document.getElementById('tab-week').classList.remove('active');
+            document.getElementById('weather-' + tabName).classList.add('active-content');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // ========== AI PREDICTION FUNCTIONS ==========
+        function showPredictionResult() {
+            const location = document.getElementById('location').value;
+            const soilType = document.getElementById('soilType').value;
+            const cropType = document.getElementById('cropType').value;
+            const soilFertility = document.getElementById('soilFertility').value;
+            const rainfall = document.getElementById('rainfall').value;
+            const season = document.getElementById('season').value;
+
+            document.getElementById('resultLocation').textContent = location;
+            document.getElementById('resultSoil').textContent = soilType;
+            document.getElementById('resultCrop').textContent = cropType;
+
+            let yieldAmount = '';
+            let profitAmount = '';
+            let riskLevel = '';
+            let confidence = '';
+
+            if (cropType.includes('Wheat')) {
+                yieldAmount = '3,200 kg/hectare';
+                profitAmount = '₹45,000 - ₹52,000';
+                riskLevel = soilFertility === 'High' ? 'Low Risk' : soilFertility === 'Medium' ? 'Medium Risk' : 'High Risk';
+                confidence = soilFertility === 'High' ? '94%' : soilFertility === 'Medium' ? '87%' : '76%';
+            } else if (cropType.includes('Rice')) {
+                yieldAmount = '2,800 kg/hectare';
+                profitAmount = '₹38,000 - ₹44,000';
+                riskLevel = rainfall.includes('High') ? 'Low Risk' : rainfall.includes('Medium') ? 'Medium Risk' : 'High Risk';
+                confidence = rainfall.includes('High') ? '92%' : rainfall.includes('Medium') ? '85%' : '71%';
+            } else if (cropType.includes('Cotton')) {
+                yieldAmount = '1,500 kg/hectare';
+                profitAmount = '₹55,000 - ₹62,000';
+                riskLevel = soilType.includes('Black') ? 'Low Risk' : 'Medium Risk';
+                confidence = soilType.includes('Black') ? '91%' : '82%';
+            } else {
+                yieldAmount = '2,500 kg/hectare';
+                profitAmount = '₹42,000 - ₹48,000';
+                riskLevel = 'Medium Risk';
+                confidence = '86%';
+            }
+
+            document.getElementById('resultYield').textContent = yieldAmount;
+            document.getElementById('resultProfit').textContent = profitAmount;
+            document.getElementById('resultRisk').textContent = riskLevel;
+            document.querySelector('.result-confidence').innerHTML = `<i class="fas fa-check-circle"></i> AI Confidence: ${confidence}`;
+
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('resultModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // ========== REGISTRATION FUNCTION ==========
+        function registerUser() {
+            // Simple validation
+            const fullName = document.getElementById('fullName').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const state = document.getElementById('state').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!fullName || !username || !email || !phone || !state || !password || !confirmPassword) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if (phone.length !== 10 || isNaN(phone)) {
+                alert('Please enter a valid 10-digit phone number.');
+                return;
+            }
+
+            if (!terms) {
+                alert('You must agree to the Terms and Privacy Policy.');
+                return;
+            }
+
+            // Simulate successful registration
+            alert(`✅ Registration successful! Welcome, ${fullName}. You can now log in.`);
+            
+            // Optionally redirect to home or login page
+            showPage('home');
+            
+            // Clear form (optional)
+            document.querySelector('.register-form').reset();
+        }
+    </script>
+</body>
+</html>
